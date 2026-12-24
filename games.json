@@ -128,5 +128,24 @@
       "班級管理"
     ],
     "updated": "2026-08-19"
+  },
+  {
+    "id": "dse-phy",
+    "folder": "dse-phy",
+    "title": "HKDSE 物理成績記錄（學生版・CMI）",
+    "subject": [
+      "物理"
+    ],
+    "year": "2026",
+    "author": "",
+    "desc": "CMI。學生自行填班別學號，選卷一甲部／乙部／卷二及年份，記錄選擇題答案與錯題或結構題得分，並同步到物理科 Google Sheet。2012–2025。",
+    "thumb": "games/dse-phy/thumb.svg",
+    "tags": [
+      "CMI",
+      "成績記錄",
+      "雲端同步",
+      "錯題"
+    ],
+    "updated": "2026-12-24"
   }
 ]
