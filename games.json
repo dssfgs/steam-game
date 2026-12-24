@@ -147,5 +147,24 @@
       "錯題"
     ],
     "updated": "2026-12-24"
+  },
+  {
+    "id": "dse-6a-error-library",
+    "folder": "dse-6a-error-library",
+    "title": "6A 個人錯題簿書架",
+    "subject": [
+      "數學"
+    ],
+    "year": "2026",
+    "author": "",
+    "desc": "3D 圖書館：按年份走廊同學生書架瀏覽 6A 每個學生嘅個人錯題簿，撳書即可開啟 PDF。收錄 2012–2026 及 2026S。",
+    "thumb": "games/dse-6a-error-library/thumb.svg",
+    "tags": [
+      "錯題簿",
+      "6A",
+      "3D 圖書館",
+      "PDF"
+    ],
+    "updated": "2026-12-24"
   }
 ]
