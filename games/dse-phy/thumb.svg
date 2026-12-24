@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360">
+  <rect width="640" height="360" fill="#0f5c4c"/>
+  <rect x="40" y="36" width="560" height="288" rx="18" fill="#F4F1EA"/>
+  <text x="70" y="92" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="22" fill="#0f5c4c" font-weight="700">HKDSE Physics · CMI</text>
+  <text x="70" y="142" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="40" fill="#1A1C1F" font-weight="700">物理成績記錄</text>
+  <text x="70" y="186" font-family="Noto Sans TC, PingFang HK, sans-serif" font-size="20" fill="#5C6168">學生版 · 卷一甲／乙 · 卷二 · 2012–2025</text>
+  <rect x="70" y="230" width="110" height="48" rx="24" fill="#0f5c4c"/>
+  <text x="125" y="261" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="20" fill="#F4F1EA" font-weight="700">PHY</text>
+  <rect x="196" y="230" width="130" height="48" rx="24" fill="#e4f0ec"/>
+  <text x="261" y="261" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="18" fill="#0f5c4c">CMI</text>
+  <rect x="340" y="230" width="180" height="48" rx="24" fill="#E4F0E8"/>
+  <text x="430" y="261" text-anchor="middle" font-family="Noto Sans TC, sans-serif" font-size="18" fill="#2F6B4F">Google Sheet</text>
+</svg>

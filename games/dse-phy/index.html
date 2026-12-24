@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0f5c4c">
+<title>HKDSE 物理成績記錄（學生版・CMI）</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f3f1ec;--card:#fffcf7;--fg:#1a1c1f;--muted:#5c6168;--line:#d9d4cb;--pri:#0f5c4c;--ok:#2f6b4f;--warn:#8a5a18;--bad:#9b3a32;--chip:#e4f0ec}
+[data-theme=dark]{--bg:#0e1116;--card:#171b22;--fg:#ece8e1;--muted:#a8aeb6;--line:#2c333d;--pri:#7dbaa8;--chip:#1d3330}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--fg)}
+header{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;align-items:center}
+h1{font-size:16px;margin:0;flex:1}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:49px;z-index:49}
+nav button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px;min-height:40px}
+nav button[aria-current=page]{background:var(--pri);color:#fff;border-color:var(--pri)}
+main{padding:12px;max-width:760px;margin:0 auto 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 10px}
+.btn{background:var(--pri);color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font:inherit;min-height:44px}
+.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.block{width:100%}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:var(--chip);color:var(--pri)}
+.badge.ok{background:#dcfce7;color:#166534}.badge.warn{background:#fef3c7;color:#92400e}.badge.bad{background:#fee2e2;color:#991b1b}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.warnbox{background:#fff7ed;border:1px solid #fdba74;padding:10px;border-radius:8px;margin:8px 0;color:#9a3412}
+.papers{display:grid;gap:8px}
+.paperbtn{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;cursor:pointer;font:inherit;color:var(--fg)}
+.paperbtn.sel{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.qcard.wrong{background:#fbecea;border-color:#e8b4ae}
+.qhead{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.qid{font-size:11px;color:var(--muted)}
+.mc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mc button{min-height:48px;border:1px solid var(--line);border-radius:10px;background:var(--card);font:inherit;font-weight:700;cursor:pointer;color:var(--fg)}
+.mc button.sel{background:var(--pri);color:#fff;border-color:var(--pri)}
+.tick{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:15px}
+.tick input{width:22px;height:22px}
+.secbar{background:var(--chip);color:var(--pri);font-weight:700;padding:8px 10px;border-radius:8px;margin:12px 0 8px}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+body.has-hud{padding-bottom:108px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:96px;z-index:99;width:min(92%,440px);pointer-events:none}
+.tst{background:#111827;color:#fff;padding:11px 14px;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+pre.code{max-height:420px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;white-space:pre-wrap}
+footer.note{padding:8px 12px 20px;text-align:center}
+footer.note button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div style="flex:1;min-width:0">
+    <div class="muted" style="font-size:11px;letter-spacing:.12em">HKDSE PHYSICS · CMI</div>
+    <h1>物理成績記錄（學生版）</h1>
+  </div>
+  <span id="syncBadge" class="badge">本機已存</span>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div id="hud" class="hud" hidden></div>
+<div id="toast"></div>
+<footer class="note"><button type="button" id="teacherLink">老師匯出</button></footer>
+
+<script src="data-1a.js"></script>
+<script>window.PHY_BANK=window.PHY_BANK||{}; window.PHY_BANK['1a']=window.APP_CONFIG;</script>
+<script src="data-1b.js"></script>
+<script>window.PHY_BANK['1b']=window.APP_CONFIG;</script>
+<script src="data-2.js"></script>
+<script>window.PHY_BANK['2']=window.APP_CONFIG;</script>
+<script src="config.js"></script>
+<script>
+'use strict';
+var BANK = window.PHY_BANK || {};
+var PAPERS = [
+  {app:'1a', paperId:'phy1a', name:'卷一甲部', hint:'多項選擇題：選 A–D，錯題請剔「標為錯」。'},
+  {app:'1b', paperId:'phy1b', name:'卷一乙部', hint:'結構題：輸入得分。低於滿分視為錯題；留空不算錯。'},
+  {app:'2',  paperId:'phy2',  name:'卷二',     hint:'各部 s.1–s.8 為選擇題；s.9 為結構題。'}
+];
+var SCHEMA = 1;
+var APP_VERSION = 'phy-student-1.0';
+var K = {
+  rec:'dse_phy_records', queue:'dse_phy_sync_queue', stu:'dse_phy_student',
+  draft:'dse_phy_draft', set:'dse_phy_settings'
+};
+var PLACEHOLDER_URL = 'PASTE_PHYSICS_APPS_SCRIPT_WEB_APP_URL_HERE';
+var PLACEHOLDER_KEY = 'PASTE_PHYSICS_SYNC_KEY_HERE';
+
+function LS(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function SS(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return {ok:true}; }catch(e){ return {ok:false,error:String(e)}; } }
+function uuid(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){ var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8); return v.toString(16); });
+}
+function nowISO(){ return new Date().toISOString(); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(msg){
+  var box=document.getElementById('toast'); box.innerHTML='';
+  var d=document.createElement('div'); d.className='tst'; d.textContent=msg; box.appendChild(d);
+  setTimeout(function(){ if(d.parentNode) d.remove(); }, 1800);
+}
+function cfgSync(){ return window.PHY_SYNC_CONFIG || {}; }
+function isPlaceholder(v){
+  v = String(v||'').trim();
+  return !v || v.indexOf('PASTE_')>=0 || v===PLACEHOLDER_URL || v===PLACEHOLDER_KEY;
+}
+function settings(){
+  var s = LS(K.set, null) || {};
+  var url = s.url || cfgSync().webAppUrl || '';
+  var key = s.key || cfgSync().syncKey || '';
+  return { url:String(url).trim(), key:String(key).trim() };
+}
+function syncReady(){
+  var st = settings();
+  return !isPlaceholder(st.url) && /^https:\/\/script\.google\.com\//.test(st.url) && !isPlaceholder(st.key);
+}
+function paperMeta(app){ return PAPERS.filter(function(p){ return p.app===app; })[0]; }
+function bankOf(app){ return BANK[app] || {papers:[]}; }
+function yearsOf(app){ return (bankOf(app).papers||[]).map(function(p){ return p.year; }); }
+function getPaper(app, year){ return (bankOf(app).papers||[]).filter(function(p){ return +p.year===+year; })[0]; }
+function student(){ return LS(K.stu, null); }
+function records(){ return LS(K.rec, []); }
+function queue(){ return LS(K.queue, []); }
+function pendingCount(){ return queue().filter(function(q){ return q.status!=='synced'; }).length; }
+
+function padNo(n){
+  var s=String(n).trim();
+  if(/^\d+$/.test(s)){ var v=String(parseInt(s,10)); return v.length<2 ? '0'+v : v; }
+  return s;
+}
+function makeStudentId(cls, classNo){
+  var c=String(cls||'').trim();
+  var n=String(classNo||'').trim();
+  if(/^\d+[A-Za-z]-\d+$/i.test(n) || /^[0-9][A-Za-z]-/.test(n)) return n.toUpperCase().replace(/-(\d+)$/, function(_,d){ return '-'+padNo(d); });
+  return c + '-' + padNo(n);
+}
+function validateStudent(s){
+  var e=[];
+  if(!s || !String(s.class||'').trim()) e.push('請填班別');
+  var n=String(s && s.classNo || '').trim();
+  if(!n) e.push('請填學號');
+  else if(/^\d+$/.test(n)){
+    var v=parseInt(n,10); if(!(v>=1 && v<=50)) e.push('學號必須介乎 1 至 50');
+  }
+  return { valid:!e.length, errors:e };
+}
+
+function isWrong(it, e){
+  if(!e) return false;
+  if(it.type==='mc') return !!e.w;
+  if(e.m==null || e.m==='') return false;
+  return Number(e.m) < Number(it.fullMarks);
+}
+function entered(it, e){
+  if(!e) return false;
+  if(it.type==='mc') return !!(e.a || e.w);
+  return e.m!=null && e.m!=='';
+}
+function qTitle(it){
+  var lab=String(it.label||'');
+  if(/[（(]|結構/.test(lab)) return lab;
+  return '第 '+lab+' 題';
+}
+function clampMark(raw, full){
+  if(raw==='' || raw==null) return '';
+  var n=Number(raw);
+  if(!isFinite(n) || n<0) n=0;
+  if(n>full) n=full;
+  return n;
+}
+
+var SYNC={ timer:null, running:false, backoff:[5000,15000,45000,120000,300000], max:5 };
+function enqueue(id){
+  var q=queue();
+  if(q.filter(function(x){ return x.attemptId===id; }).length) return;
+  q.push({ attemptId:id, status:'pending', attempts:0, lastError:'', lastAt:null });
+  SS(K.queue,q); renderSyncUI();
+}
+function setRecStatus(id, st, extra){
+  var recs=records();
+  recs.forEach(function(r){ if(r.attemptId===id){ r.syncStatus=st; if(extra) for(var k in extra) r[k]=extra[k]; } });
+  SS(K.rec, recs);
+}
+function postJson(body){
+  var st=settings();
+  if(!syncReady()) return Promise.resolve({ ok:false, code:'NO_URL', message:'尚未設定物理科 Web App URL' });
+  var ctl=new AbortController(), to=setTimeout(function(){ ctl.abort(); }, 30000);
+  return fetch(st.url, {
+    method:'POST',
+    headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+    body:JSON.stringify(body),
+    signal:ctl.signal,
+    redirect:'follow'
+  }).then(function(r){ return r.text(); })
+    .then(function(t){ try{ return JSON.parse(t); }catch(e){ return { ok:false, code:'BAD_RESPONSE', message:'回應無法解析' }; } })
+    .catch(function(e){ return { ok:false, code:(e.name==='AbortError'?'TIMEOUT':'NETWORK_ERROR'), message:String(e) }; })
+    .finally(function(){ clearTimeout(to); });
+}
+function postRecord(rec){
+  var st=settings();
+  return postJson({ syncKey:st.key, record:rec, paper:rec.paperId });
+}
+function syncOnce(){
+  if(SYNC.running) return Promise.resolve();
+  if(!syncReady()){ renderSyncUI(); return Promise.resolve(); }
+  var q=queue().filter(function(x){ return x.status!=='synced' && x.attempts<SYNC.max; });
+  if(!q.length){ renderSyncUI(); return Promise.resolve(); }
+  SYNC.running=true; renderSyncUI('同步中…');
+  var item=q[0], rec=records().filter(function(r){ return r.attemptId===item.attemptId; })[0];
+  if(!rec){
+    SS(K.queue, queue().filter(function(x){ return x.attemptId!==item.attemptId; }));
+    SYNC.running=false; return Promise.resolve();
+  }
+  return postRecord(rec).then(function(res){
+    var all=queue(), it=all.filter(function(x){ return x.attemptId===item.attemptId; })[0];
+    if(it){
+      it.attempts++; it.lastAt=nowISO();
+      if(res && res.ok===true){
+        it.status='synced'; it.lastError='';
+        setRecStatus(item.attemptId,'synced',{ syncedAt:nowISO() });
+      } else {
+        it.status=(it.attempts>=SYNC.max)?'failed':'pending';
+        it.lastError=(res && ((res.code||res.error||'')+': '+(res.message||''))) || '未知錯誤';
+        setRecStatus(item.attemptId, it.status, { lastSyncError:it.lastError });
+      }
+    }
+    SS(K.queue, all); SYNC.running=false; renderSyncUI();
+    var left=queue().filter(function(x){ return x.status==='pending' && x.attempts<SYNC.max; });
+    if(left.length){
+      var d=SYNC.backoff[Math.min(left[0].attempts, SYNC.backoff.length-1)];
+      clearTimeout(SYNC.timer); SYNC.timer=setTimeout(syncOnce, d);
+    }
+  });
+}
+function resetRetries(){
+  var q=queue();
+  q.forEach(function(x){ if(x.status!=='synced'){ x.status='pending'; x.attempts=0; } });
+  SS(K.queue,q);
+}
+function renderSyncUI(txt){
+  var b=document.getElementById('syncBadge');
+  var n=pendingCount(), failed=queue().filter(function(x){ return x.status==='failed'; }).length;
+  if(txt){ b.textContent=txt; b.className='badge'; }
+  else if(!syncReady()){ b.textContent= n? '本機已存 · 待同步 '+n : '本機已存'; b.className='badge'; }
+  else if(!navigator.onLine){ b.textContent='離線'; b.className='badge warn'; }
+  else if(failed){ b.textContent='同步失敗 '+failed; b.className='badge bad'; }
+  else if(n){ b.textContent='待同步 '+n; b.className='badge warn'; }
+  else { b.textContent='本機已存'; b.className='badge ok'; }
+}
+window.addEventListener('online', function(){ resetRetries(); syncOnce(); toast('已恢復網絡，正在自動同步'); });
+window.addEventListener('offline', function(){ renderSyncUI(); });
+
+var PAGES=[['home','填寫'],['records','我的紀錄'],['help','說明']];
+var cur='home';
+var ui={ app:'1a', year:null, teacher:false };
+
+function go(p){
+  cur=p; ui.teacher=false;
+  document.querySelectorAll('#nav button').forEach(function(b){ b.setAttribute('aria-current', b.dataset.p===p?'page':'false'); });
+  hideHud();
+  var m=document.getElementById('app'); m.innerHTML='';
+  ({ home:pgHome, entry:pgEntry, done:pgDone, records:pgRecords, help:pgHelp, teacher:pgTeacher })[p](m);
+  window.scrollTo(0,0); renderSyncUI();
+}
+window.go=go;
+
+function hideHud(){
+  var h=document.getElementById('hud');
+  h.hidden=true;
+  h.innerHTML='';
+  document.body.classList.remove('has-hud');
+}
+function showHud(html){
+  var h=document.getElementById('hud');
+  h.hidden=false; h.innerHTML=html;
+  document.body.classList.add('has-hud');
+}
+
+function studentFieldsHTML(){
+  var s=student()||{ class:'', classNo:'', displayName:'' };
+  return '<div class="card"><h2>① 你的資料</h2>'+
+    '<p class="muted">請填班別和學號。姓名可留空。</p>'+
+    '<div class="grid">'+
+      '<div><label for="cls">班別</label><input id="cls" value="'+esc(s.class||'')+'" placeholder="例如 6A" autocomplete="off"></div>'+
+      '<div><label for="cno">學號</label><input id="cno" value="'+esc(s.classNo||'')+'" placeholder="例如 1 或 01" inputmode="numeric"></div>'+
+      '<div><label for="dname">姓名（選填）</label><input id="dname" value="'+esc(s.displayName||'')+'" placeholder="可留空"></div>'+
+    '</div>'+
+    '<p class="muted" id="sidHint"></p></div>';
+}
+function readStudentForm(){
+  return {
+    class: (document.getElementById('cls')||{}).value || '',
+    classNo: (document.getElementById('cno')||{}).value || '',
+    displayName: (document.getElementById('dname')||{}).value || ''
+  };
+}
+function commitStudent(){
+  var s=readStudentForm();
+  s.class=String(s.class).trim();
+  s.classNo=String(s.classNo).trim();
+  s.displayName=String(s.displayName).trim();
+  var v=validateStudent(s);
+  var hint=document.getElementById('sidHint');
+  if(!v.valid){ if(hint) hint.textContent=v.errors.join('；'); return null; }
+  s.classNo= /^\d+$/.test(s.classNo) ? padNo(s.classNo) : s.classNo;
+  s.studentId=makeStudentId(s.class, s.classNo);
+  SS(K.stu, s);
+  if(hint) hint.textContent='學生編號：'+s.studentId;
+  return s;
+}
+
+function draftKey(stu, app, year){ return (stu&&stu.studentId||'')+'|'+app+'|'+year; }
+function loadDraft(stu, app, year){
+  var all=LS(K.draft, {});
+  return all[draftKey(stu,app,year)] || { items:{} };
+}
+function saveDraft(stu, app, year, draft){
+  var all=LS(K.draft, {});
+  all[draftKey(stu,app,year)]=draft;
+  SS(K.draft, all);
+}
+
+function pgHome(m){
+  if(!ui.year){
+    var ys=yearsOf(ui.app); ui.year=ys[ys.length-1]||2012;
+  }
+  var st=settings();
+  m.innerHTML =
+    studentFieldsHTML()+
+    '<div class="card"><h2>② 選試卷和年份</h2>'+
+      '<div class="papers" id="paperPick">'+
+        PAPERS.map(function(p){
+          return '<button type="button" class="paperbtn'+(ui.app===p.app?' sel':'')+'" data-app="'+p.app+'"><b>'+esc(p.name)+'</b><div class="muted">'+esc(p.hint)+'</div></button>';
+        }).join('')+
+      '</div>'+
+      '<label for="yr">年份</label><select id="yr">'+
+        yearsOf(ui.app).map(function(y){ return '<option value="'+y+'"'+(+ui.year===+y?' selected':'')+'>'+y+'</option>'; }).join('')+
+      '</select>'+
+      '<p class="row" style="margin-top:12px"><button class="btn block" id="startBtn">開始輸入成績</button></p>'+
+    '</div>'+
+    '<div class="card"><h2>同步狀態</h2>'+
+      '<p class="muted">'+(syncReady()?'已設定物理科雲端同步。提交後會自動上載。':'老師尚未設定物理科 Google Sheet。成績會先存在這部機，並排隊等候同步。')+'</p>'+
+      '<p>待同步：<b>'+pendingCount()+'</b></p>'+
+      '<div class="row"><button class="btn sec" id="syncNow">立即同步</button></div>'+
+    '</div>';
+  commitStudent();
+  ['cls','cno','dname'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', commitStudent);
+    document.getElementById(id).addEventListener('input', commitStudent);
+  });
+  document.getElementById('paperPick').onclick=function(e){
+    var b=e.target.closest('[data-app]'); if(!b) return;
+    ui.app=b.dataset.app;
+    var ys=yearsOf(ui.app); if(ys.indexOf(+ui.year)<0) ui.year=ys[ys.length-1];
+    go('home');
+  };
+  document.getElementById('yr').onchange=function(){ ui.year=+this.value; };
+  document.getElementById('startBtn').onclick=function(){
+    var s=commitStudent();
+    if(!s){ toast('請先填班別和學號'); return; }
+    ui.year=+document.getElementById('yr').value;
+    go('entry');
+  };
+  document.getElementById('syncNow').onclick=function(){ resetRetries(); syncOnce(); toast(syncReady()?'正在同步':'尚未設定物理科同步，成績仍存在本機'); };
+}
+
+function pgEntry(m){
+  var s=student();
+  if(!s || !validateStudent(s).valid){ toast('請先填班別和學號'); return go('home'); }
+  var meta=paperMeta(ui.app);
+  var paper=getPaper(ui.app, ui.year);
+  if(!paper){ toast('找不到試卷'); return go('home'); }
+  var draft=loadDraft(s, ui.app, ui.year);
+  if(!draft.items) draft.items={};
+  var hasMC=paper.items.some(function(it){ return it.type==='mc'; });
+  m.innerHTML =
+    '<div class="card"><h2>'+esc(s.studentId)+(s.displayName?'　'+esc(s.displayName):'')+'</h2>'+
+      '<p class="muted">'+esc(meta.name)+' · '+paper.year+' · '+paper.items.length+' 題</p>'+
+      (hasMC?'<div class="warnbox"><strong>注意：</strong>選擇題未有官方答案，系統不會自動判斷對錯。答錯的題請剔「標為錯」。</div>':'')+
+      '<p class="muted">'+esc(meta.hint)+' 輸入會自動儲存在本機。</p>'+
+      '<div class="row"><button class="btn sec" id="backHome">返回</button></div></div>'+
+    '<div id="qlist"></div>';
+  document.getElementById('backHome').onclick=function(){ go('home'); };
+  drawQuestions(paper, draft, s);
+}
+
+function drawQuestions(paper, draft, s){
+  var box=document.getElementById('qlist');
+  var lastSec=null, html='';
+  paper.items.forEach(function(it){
+    if(it.section && it.section!==lastSec){ lastSec=it.section; html+='<div class="secbar">'+esc(it.section)+'</div>'; }
+    var e=draft.items[it.id]||{};
+    var wrong=isWrong(it,e);
+    html+='<div class="qcard'+(wrong?' wrong':'')+'" data-q="'+esc(it.id)+'">'+
+      '<div class="qhead"><div><b>'+esc(qTitle(it))+'</b><div class="qid">'+esc(it.id)+'</div></div>'+
+      (it.type==='marks'?'<span class="badge">滿分 '+it.fullMarks+'</span>':'<span class="badge">選擇題</span>')+
+      '</div>';
+    if(it.type==='mc'){
+      html+='<div class="mc">'+['A','B','C','D'].map(function(o){
+        return '<button type="button" data-o="'+o+'" class="'+(e.a===o?'sel':'')+'">'+o+'</button>';
+      }).join('')+'</div>'+
+      '<label class="tick"><input type="checkbox" data-w="1"'+(e.w?' checked':'')+'> 標為錯</label>';
+    } else {
+      html+='<label>得分（留空＝未輸入）</label><input data-m="1" type="number" inputmode="decimal" step="0.5" min="0" max="'+it.fullMarks+'" value="'+(e.m==null||e.m===''?'':e.m)+'">';
+    }
+    html+='</div>';
+  });
+  box.innerHTML=html;
+  box.onclick=function(ev){
+    var card=ev.target.closest('.qcard'); if(!card) return;
+    var id=card.dataset.q;
+    var btn=ev.target.closest('.mc button[data-o]');
+    if(!btn) return;
+    draft.items[id]=draft.items[id]||{};
+    draft.items[id].a = (draft.items[id].a===btn.dataset.o ? '' : btn.dataset.o);
+    saveDraft(s, ui.app, ui.year, draft);
+    drawQuestions(paper, draft, s);
+  };
+  function applyField(ev){
+    var card=ev.target.closest('.qcard'); if(!card) return;
+    var id=card.dataset.q;
+    var it=paper.items.filter(function(x){ return x.id===id; })[0];
+    draft.items[id]=draft.items[id]||{};
+    if(ev.target.matches('input[data-w]')){
+      draft.items[id].w=ev.target.checked;
+    } else if(ev.target.matches('input[data-m]')){
+      var clamped=clampMark(ev.target.value, it.fullMarks);
+      draft.items[id].m=clamped;
+      if(ev.type==='change' && ev.target.value!=='' && String(clamped)!==String(ev.target.value)){
+        ev.target.value=clamped;
+      }
+    } else {
+      return;
+    }
+    saveDraft(s, ui.app, ui.year, draft);
+    refreshHud(paper, draft);
+    card.classList.toggle('wrong', isWrong(it, draft.items[id]));
+  }
+  box.onchange=applyField;
+  box.oninput=function(ev){ if(ev.target.matches('input[data-m]')) applyField(ev); };
+  refreshHud(paper, draft);
+}
+
+function refreshHud(paper, draft){
+  var filled=0, wrong=0;
+  paper.items.forEach(function(it){
+    var e=draft.items[it.id];
+    if(entered(it,e)) filled++;
+    if(isWrong(it,e)) wrong++;
+  });
+  var hud=document.getElementById('hud');
+  var status=document.getElementById('hudStatus');
+  var btn=document.getElementById('submitBtn');
+  if(hud && !hud.hidden && status && btn){
+    status.textContent='已填 '+filled+' / '+paper.items.length+' · 錯題 '+wrong;
+    btn.onclick=function(){ submitPaper(paper, draft); };
+    return;
+  }
+  showHud('<div class="row" style="justify-content:space-between"><span class="muted" id="hudStatus">已填 '+filled+' / '+paper.items.length+' · 錯題 '+wrong+'</span>'+
+    '<button class="btn" id="submitBtn">提交本卷</button></div>');
+  document.getElementById('submitBtn').onclick=function(){ submitPaper(paper, draft); };
+}
+function flushMarksFromDom(paper, draft){
+  document.querySelectorAll('.qcard').forEach(function(card){
+    var id=card.dataset.q;
+    var it=paper.items.filter(function(x){ return x.id===id; })[0];
+    if(!it) return;
+    draft.items[id]=draft.items[id]||{};
+    var box=card.querySelector('input[data-m]');
+    if(box) draft.items[id].m=clampMark(box.value, it.fullMarks);
+    var tick=card.querySelector('input[data-w]');
+    if(tick) draft.items[id].w=tick.checked;
+  });
+}
+
+function submitPaper(paper, draft){
+  var s=student();
+  if(!s || !validateStudent(s).valid){ toast('請先填班別和學號'); return go('home'); }
+  flushMarksFromDom(paper, draft);
+  saveDraft(s, ui.app, ui.year, draft);
+  var meta=paperMeta(ui.app);
+  var items=paper.items.map(function(it){
+    var e=draft.items[it.id]||{};
+    var row={ id:it.id, label:it.label, type:it.type, fullMarks:it.fullMarks };
+    if(it.section) row.section=it.section;
+    if(it.type==='mc'){ row.a=e.a||''; row.w=!!e.w; }
+    else { row.m = (e.m==null||e.m==='') ? null : Number(e.m); }
+    row.wrong=isWrong(it, e);
+    return row;
+  });
+  var filled=items.filter(function(it){ return it.type==='mc' ? (it.a||it.w) : it.m!=null; }).length;
+  if(!filled){ toast('請至少輸入一題'); return; }
+  var wrong=items.filter(function(it){ return it.wrong; }).map(function(it){ return it.id; });
+  var rec={
+    attemptId: uuid(),
+    appVersion: APP_VERSION,
+    schemaVersion: SCHEMA,
+    student: { studentId:s.studentId, class:s.class, classNo:s.classNo, displayName:s.displayName||'' },
+    year: paper.year,
+    paperId: meta.paperId,
+    paperName: meta.name,
+    appId: ui.app,
+    items: items,
+    enteredCount: filled,
+    wrongCount: wrong.length,
+    wrongQuestions: wrong,
+    submittedAt: nowISO(),
+    syncStatus: 'pending'
+  };
+  var recs=records(); recs.push(rec);
+  var w=SS(K.rec, recs);
+  if(!w.ok){ toast('本機儲存失敗：'+w.error); return; }
+  enqueue(rec.attemptId);
+  SS('dse_phy_last', rec.attemptId);
+  toast('已提交 '+meta.name+' '+paper.year);
+  syncOnce();
+  go('done');
+}
+
+function pgDone(m){
+  var id=localStorage.getItem('dse_phy_last')||'';
+  var rec=records().filter(function(r){ return r.attemptId===id; })[0] || records().slice(-1)[0];
+  if(!rec){ return go('home'); }
+  var s=rec.student||{};
+  m.innerHTML='<div class="card"><h2>已提交</h2>'+
+    '<p>'+esc(s.studentId||'')+(s.displayName?'　'+esc(s.displayName):'')+'</p>'+
+    '<p>'+esc(rec.paperName)+' · '+rec.year+'</p>'+
+    '<p>已填 '+rec.enteredCount+' 題 · 錯題 '+rec.wrongCount+' 條</p>'+
+    '<p class="muted">'+(((rec.wrongQuestions||[]).map(esc).join('；')) || '本卷沒有錯題。')+'</p>'+
+    '<p class="muted">'+(syncReady()?'成績已存在本機，並會上載到老師的物理科 Google 試算表。':'成績已存在本機。老師設定物理科同步後會自動上載。')+'</p>'+
+    '<div class="row"><button class="btn" onclick="go(\'home\')">再填另一卷</button>'+
+    '<button class="btn sec" onclick="go(\'records\')">查看紀錄</button></div></div>';
+}
+
+function pgRecords(m){
+  var recs=records().slice().reverse();
+  m.innerHTML='<div class="card"><h2>我的紀錄</h2>'+
+    (recs.length? '<table><tr><th>時間</th><th>卷</th><th>錯題</th><th>同步</th></tr>'+
+      recs.map(function(r){
+        var st=r.syncStatus==='synced'?'已同步': r.syncStatus==='failed'?'失敗':'待同步';
+        return '<tr><td>'+esc((r.submittedAt||'').replace('T',' ').slice(0,16))+'</td><td>'+esc(r.paperName)+' '+r.year+'</td><td>'+r.wrongCount+'</td><td>'+st+'</td></tr>';
+      }).join('')+'</table>'
+      : '<p class="muted">尚未提交。</p>')+
+    '</div>';
+}
+
+function pgHelp(m){
+  m.innerHTML='<div class="card"><h2>使用說明</h2><ol>'+
+    '<li>填班別、學號（姓名可留空）。</li>'+
+    '<li>選卷一甲部、卷一乙部或卷二，再選年份。</li>'+
+    '<li>選擇題：選 A–D；答錯請剔「標為錯」。系統不會自動對答案。</li>'+
+    '<li>結構題：輸入得分。低於滿分視為錯題；留空代表未輸入，不算錯。</li>'+
+    '<li>按「提交本卷」。成績先存在本機，再同步到老師的物理科 Google Sheet。</li>'+
+    '</ol><p class="muted">本頁只支援 CMI（中文）物理卷。年份 2012–2025。</p></div>';
+}
+
+function teacherUnlocked(){ return sessionStorage.getItem('dse_phy_teacher')==='1'; }
+function pgTeacher(m){
+  ui.teacher=true;
+  document.querySelectorAll('#nav button').forEach(function(b){ b.setAttribute('aria-current','false'); });
+  hideHud();
+  if(!teacherUnlocked()){
+    m.innerHTML='<div class="card"><h2>老師匯出</h2>'+
+      '<p class="muted">請輸入物理科同步密鑰（與 Code.gs 的 SYNC_KEY 相同）。</p>'+
+      '<label>物理科 syncKey</label><input id="tKey" type="password" autocomplete="off">'+
+      '<p class="row" style="margin-top:10px"><button class="btn" id="tUnlock">進入</button></p></div>';
+    document.getElementById('tUnlock').onclick=function(){
+      var typed=document.getElementById('tKey').value.trim();
+      var expect=settings().key;
+      if(isPlaceholder(expect)){
+        if(!typed){ toast('請輸入密鑰'); return; }
+        sessionStorage.setItem('dse_phy_teacher','1');
+        sessionStorage.setItem('dse_phy_teacher_key', typed);
+        go('teacher');
+        return;
+      }
+      if(typed!==expect){ toast('密鑰不符'); return; }
+      sessionStorage.setItem('dse_phy_teacher','1');
+      go('teacher');
+    };
+    return;
+  }
+  var st=settings();
+  m.innerHTML=
+    '<div class="card"><h2>老師匯出 phy-wrong JSON</h2>'+
+      '<p class="muted">錯題規則：選擇題只計「標為錯」；結構題得分低於滿分；留空不算錯。同一學生同一卷同一年以最新一次提交為準，再把各卷錯題合併。</p>'+
+      '<div class="row">'+
+        '<button class="btn" id="exLocal">匯出本機 phy-wrong JSON</button>'+
+        '<button class="btn" id="exSheet">從 Google Sheet 下載</button>'+
+      '</div>'+
+      '<p class="muted" id="exMsg"></p>'+
+      '<pre class="code" id="exOut"></pre></div>'+
+    '<div class="card"><h2>同步設定（老師）</h2>'+
+      '<p class="muted">正式使用請改 <code>games/dse-phy/config.js</code>，讓全班學生共用。這裡只覆寫這部瀏覽器，方便測試。</p>'+
+      '<label>物理科 Web App URL</label><input id="uUrl" value="'+esc(isPlaceholder(st.url)?'':st.url)+'" placeholder="https://script.google.com/macros/s/…/exec">'+
+      '<label>物理科 syncKey</label><input id="uKey" value="'+esc(isPlaceholder(st.key)?'':st.key)+'">'+
+      '<p class="muted">不要填數學科 URL 或數學科密鑰。</p>'+
+      '<div class="row"><button class="btn" id="saveSync">儲存設定</button><button class="btn sec" id="testConn">測試連線</button></div>'+
+      '<div id="tMsg"></div></div>'+
+    '<div class="card"><h2>部署步驟摘要</h2><ol>'+
+      '<li>新建物理科 Google 試算表（不要用數學科那份）。</li>'+
+      '<li>擴充功能 → Apps Script，貼上本資料夾的 Code.gs。</li>'+
+      '<li>改 SYNC_KEY，執行 setupSheets。</li>'+
+      '<li>部署為網頁應用程式：執行身分「我」、存取「任何人」。</li>'+
+      '<li>把 /exec URL 和密鑰貼到 config.js。</li>'+
+    '</ol><p><a href="Code.gs" download>下載 Code.gs</a></p></div>';
+  document.getElementById('exLocal').onclick=exportLocalWrong;
+  document.getElementById('exSheet').onclick=exportSheetWrong;
+  document.getElementById('saveSync').onclick=function(){
+    var url=document.getElementById('uUrl').value.trim();
+    var key=document.getElementById('uKey').value.trim();
+    if(url && url.indexOf('script.google.com')<0){ toast('請貼上 Google Apps Script URL'); return; }
+    SS(K.set, { url:url, key:key });
+    toast('已儲存這部瀏覽器的同步設定');
+    resetRetries(); syncOnce();
+  };
+  document.getElementById('testConn').onclick=function(){
+    if(!syncReady()){ document.getElementById('tMsg').innerHTML='<p class="badge warn">尚未設定有效的物理科 URL／密鑰</p>'; return; }
+    document.getElementById('tMsg').innerHTML='<p class="muted">測試中…</p>';
+    postJson({ action:'ping', type:'ping', syncKey:settings().key }).then(function(j){
+      document.getElementById('tMsg').innerHTML=(j&&j.ok && j.service==='dse-phy-sync')
+        ? '<p class="badge ok">連線成功　密鑰：'+(j.authOk?'正確':'不符或仍是佔位字串')+'</p>'
+        : '<p class="badge bad">回應異常'+(j&&j.service?'（服務：'+esc(j.service)+'）':'')+'</p>';
+    });
+  };
+}
+
+function latestLocalRecords(){
+  var map={};
+  records().forEach(function(r){
+    var sid=(r.student&&r.student.studentId)||'';
+    if(!sid) return;
+    var key=sid+'|'+r.paperId+'|'+r.year;
+    var prev=map[key];
+    if(!prev || String(r.submittedAt)>=String(prev.submittedAt)) map[key]=r;
+  });
+  return Object.keys(map).map(function(k){ return map[k]; });
+}
+function aggregateWrong(recs){
+  var students={}, order=[];
+  recs.forEach(function(r){
+    var s=r.student||{};
+    var sid=s.studentId; if(!sid) return;
+    if(!students[sid]){
+      students[sid]={ student_id:sid, student_name:s.displayName||'', class:s.class||'', wrong:[], set:{} };
+      order.push(sid);
+    }
+    var st=students[sid];
+    if(s.displayName && !st.student_name) st.student_name=s.displayName;
+    if(s.class && !st.class) st.class=s.class;
+    (r.wrongQuestions||[]).forEach(function(id){
+      if(!st.set[id]){ st.set[id]=1; st.wrong.push(id); }
+    });
+  });
+  order.sort();
+  return order.map(function(sid){
+    var st=students[sid];
+    return { student_id:st.student_id, student_name:st.student_name, class:st.class, wrong_questions:st.wrong };
+  });
+}
+function downloadJson(name, obj){
+  var blob=new Blob([JSON.stringify(obj,null,2)], {type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+}
+function exportLocalWrong(){
+  var payload={
+    note:'physics marks export (local device)',
+    subject:'dse-phy',
+    exportedAt: nowISO(),
+    students: aggregateWrong(latestLocalRecords())
+  };
+  document.getElementById('exOut').textContent=JSON.stringify(payload,null,2);
+  downloadJson('phy-wrong-all.json', payload);
+  document.getElementById('exMsg').textContent='已下載 phy-wrong-all.json（本機紀錄）。可交給 tools/json_to_errors_xlsx.py。';
+}
+function exportSheetWrong(){
+  if(!syncReady()){
+    document.getElementById('exMsg').textContent='尚未設定物理科 Web App URL。可先匯出本機 JSON，或請老師完成部署。';
+    return;
+  }
+  document.getElementById('exMsg').textContent='正在從物理科試算表讀取…';
+  postJson({ action:'exportWrong', syncKey:settings().key }).then(function(j){
+    if(!j || !j.ok){
+      document.getElementById('exMsg').textContent='讀取失敗：'+((j&& (j.message||j.code))||'未知錯誤');
+      return;
+    }
+    var payload={
+      note: j.note || 'physics marks export (Google Sheet)',
+      subject:'dse-phy',
+      exportedAt: j.exportedAt || nowISO(),
+      students: j.students || []
+    };
+    document.getElementById('exOut').textContent=JSON.stringify(payload,null,2);
+    downloadJson('phy-wrong-all.json', payload);
+    document.getElementById('exMsg').textContent='已下載 phy-wrong-all.json（Google Sheet）。';
+  });
+}
+
+document.getElementById('teacherLink').onclick=function(){ go('teacher'); };
+if(new URLSearchParams(location.search).get('teacher')==='1') cur='teacher';
+
+(function init(){
+  document.getElementById('nav').innerHTML=PAGES.map(function(p){
+    return '<button data-p="'+p[0]+'" onclick="go(\''+p[0]+'\')">'+p[1]+'</button>';
+  }).join('');
+  go(cur);
+  resetRetries();
+  setTimeout(syncOnce, 800);
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+})();
+</script>
+</body>
+</html>

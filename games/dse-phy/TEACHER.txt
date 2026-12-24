@@ -1,0 +1,3 @@
+物理科同步：請編輯 config.js，填入物理科 Apps Script URL 與物理科 syncKey。
+不要填數學科 URL 或數學科 sync key。
+詳細步驟見 README.md。
