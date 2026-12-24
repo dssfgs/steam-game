@@ -113,8 +113,15 @@ def main() -> int:
             print("index.html missing", name)
             ok = False
     cfg = (APP / "config.js").read_text(encoding="utf-8")
-    if "PASTE_PHYSICS_APPS_SCRIPT_WEB_APP_URL_HERE" not in cfg or "PASTE_PHYSICS_SYNC_KEY_HERE" not in cfg:
-        print("config.js missing physics placeholders")
+    if "https://script.google.com/macros/s/" not in cfg or "/exec" not in cfg:
+        print("config.js missing physics Apps Script URL")
+        ok = False
+    if "PASTE_PHYSICS_APPS_SCRIPT_WEB_APP_URL_HERE" in cfg or "PASTE_PHYSICS_SYNC_KEY_HERE" in cfg:
+        print("config.js still has physics placeholders")
+        ok = False
+    sw = (APP / "sw.js").read_text(encoding="utf-8")
+    if "config.js" not in sw or "index.html" not in sw or "isNetworkFirst" not in sw:
+        print("sw.js should prefer the network for config.js and index.html")
         ok = False
     banned = [
         "hkdse-sync-2026",
