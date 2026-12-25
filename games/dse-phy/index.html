@@ -80,9 +80,9 @@ footer.note button{background:none;border:0;color:var(--muted);text-decoration:u
 'use strict';
 var BANK = window.PHY_BANK || {};
 var PAPERS = [
-  {app:'1a', paperId:'phy1a', name:'卷一甲部', hint:'多項選擇題：選 A–D，錯題請剔「標為錯」。'},
+  {app:'1a', paperId:'phy1a', name:'卷一甲部', hint:'多項選擇題：選 A–D，系統會對照評卷參考自動批改；無答案的題請剔「標為錯」。'},
   {app:'1b', paperId:'phy1b', name:'卷一乙部', hint:'結構題：輸入得分。低於滿分視為錯題；留空不算錯。'},
-  {app:'2',  paperId:'phy2',  name:'卷二',     hint:'各部 s.1–s.8 為選擇題；s.9 為結構題。'}
+  {app:'2',  paperId:'phy2',  name:'卷二',     hint:'各部 s.1–s.8 選 A–D 自動批改；s.9 結構題輸入得分。'}
 ];
 var SCHEMA = 1;
 var APP_VERSION = 'phy-student-1.0';
@@ -154,7 +154,11 @@ function validateStudent(s){
 
 function isWrong(it, e){
   if(!e) return false;
-  if(it.type==='mc') return !!e.w;
+  if(it.type==='mc'){
+    if(e.w) return true;
+    if(it.answer && e.a && e.a !== it.answer) return true;
+    return false;
+  }
   if(e.m==null || e.m==='') return false;
   return Number(e.m) < Number(it.fullMarks);
 }
@@ -490,7 +494,7 @@ function submitPaper(paper, draft){
     var e=draft.items[it.id]||{};
     var row={ id:it.id, label:it.label, type:it.type, fullMarks:it.fullMarks };
     if(it.section) row.section=it.section;
-    if(it.type==='mc'){ row.a=e.a||''; row.w=!!e.w; }
+    if(it.type==='mc'){ row.a=e.a||''; row.w=!!e.w; if(it.answer) row.answer=it.answer; }
     else { row.m = (e.m==null||e.m==='') ? null : Number(e.m); }
     row.wrong=isWrong(it, e);
     return row;

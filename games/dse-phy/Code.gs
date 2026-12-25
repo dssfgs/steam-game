@@ -181,7 +181,13 @@ function wrongIdsOf_(rec) {
     if (!it || !it.id) return;
     var wrong = false;
     if (it.type === 'mc') {
-      wrong = !!it.w;
+      if (it.w) {
+        wrong = true;
+      } else if (it.answer && it.a && String(it.a) !== String(it.answer)) {
+        wrong = true;
+      } else {
+        wrong = false;
+      }
     } else if (it.type === 'marks') {
       if (it.m === null || it.m === undefined || it.m === '') wrong = false;
       else wrong = Number(it.m) < Number(it.fullMarks);

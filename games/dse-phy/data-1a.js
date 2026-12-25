@@ -1,13 +1,15 @@
 window.APP_CONFIG = {
-  "appVersion": "phy-1a-1.0",
+  "appVersion": "phy-1a-1.1",
   "schemaVersion": 2,
   "appId": "1a",
   "subject": {
     "id": "dse-phy",
     "name": "物理（Physics）"
   },
-  "answersMissing": true,
+  "answersMissing": false,
   "bankQuestionCount": 468,
+  "mcAnswerCount": 466,
+  "mcWithoutAnswerCount": 2,
   "papers": [
     {
       "year": 2012,
@@ -18,255 +20,255 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY1A Q34",
           "label": "34",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY1A Q35",
           "label": "35",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY1A Q36",
           "label": "36",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2013,
@@ -277,255 +279,255 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY1A Q34",
           "label": "34",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY1A Q35",
           "label": "35",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY1A Q36",
           "label": "36",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2014,
@@ -536,234 +538,234 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2015,
@@ -774,234 +776,234 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2016,
@@ -1012,196 +1014,196 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY1A Q29",
@@ -1215,31 +1217,31 @@ window.APP_CONFIG = {
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2017,
@@ -1250,234 +1252,234 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2018,
@@ -1495,227 +1497,227 @@ window.APP_CONFIG = {
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2019,
@@ -1726,234 +1728,234 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2020,
@@ -1964,234 +1966,234 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2021,
@@ -2202,234 +2204,234 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2022,
@@ -2440,234 +2442,234 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2023,
@@ -2678,234 +2680,234 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2024,
@@ -2916,234 +2918,234 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     },
     {
       "year": 2025,
@@ -3154,234 +3156,234 @@ window.APP_CONFIG = {
           "label": "1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY1A Q02",
           "label": "2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY1A Q03",
           "label": "3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY1A Q04",
           "label": "4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY1A Q05",
           "label": "5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY1A Q06",
           "label": "6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY1A Q07",
           "label": "7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY1A Q08",
           "label": "8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY1A Q09",
           "label": "9",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY1A Q10",
           "label": "10",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY1A Q11",
           "label": "11",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY1A Q12",
           "label": "12",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY1A Q13",
           "label": "13",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY1A Q14",
           "label": "14",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY1A Q15",
           "label": "15",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY1A Q16",
           "label": "16",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY1A Q17",
           "label": "17",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY1A Q18",
           "label": "18",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY1A Q19",
           "label": "19",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY1A Q20",
           "label": "20",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY1A Q21",
           "label": "21",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY1A Q22",
           "label": "22",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY1A Q23",
           "label": "23",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY1A Q24",
           "label": "24",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY1A Q25",
           "label": "25",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY1A Q26",
           "label": "26",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY1A Q27",
           "label": "27",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY1A Q28",
           "label": "28",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY1A Q29",
           "label": "29",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY1A Q30",
           "label": "30",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY1A Q31",
           "label": "31",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY1A Q32",
           "label": "32",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY1A Q33",
           "label": "33",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         }
       ],
-      "note": "多項選擇題：可記錄學生所選答案；因未有官方答案，請用「標為錯」標記錯題。"
+      "note": "多項選擇題：選學生所選 A–D，系統會對照評卷參考自動批改（答錯即列入錯題；已刪題無答案，可手動「標為錯」）。"
     }
   ]
 };

@@ -1,13 +1,15 @@
 window.APP_CONFIG = {
-  "appVersion": "phy-2-1.0",
+  "appVersion": "phy-2-1.1",
   "schemaVersion": 2,
   "appId": "2",
   "subject": {
     "id": "dse-phy",
     "name": "物理（Physics）"
   },
-  "answersMissing": true,
+  "answersMissing": false,
   "bankQuestionCount": 504,
+  "mcAnswerCount": 423,
+  "mcWithoutAnswerCount": 25,
   "papers": [
     {
       "year": 2012,
@@ -19,7 +21,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY2 Q102",
@@ -27,7 +29,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY2 Q103",
@@ -35,7 +37,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY2 Q104",
@@ -43,7 +45,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY2 Q105",
@@ -51,7 +53,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY2 Q106",
@@ -59,7 +61,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY2 Q107",
@@ -67,7 +69,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY2 Q108",
@@ -75,7 +77,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY2 Q109",
@@ -91,7 +93,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY2 Q202",
@@ -99,7 +101,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY2 Q203",
@@ -107,7 +109,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY2 Q204",
@@ -115,7 +117,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY2 Q205",
@@ -123,7 +125,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY2 Q206",
@@ -131,7 +133,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY2 Q207",
@@ -139,7 +141,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY2 Q208",
@@ -147,7 +149,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY2 Q209",
@@ -163,7 +165,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY2 Q302",
@@ -171,7 +173,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY2 Q303",
@@ -179,7 +181,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2012 PHY2 Q304",
@@ -187,7 +189,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY2 Q305",
@@ -195,7 +197,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY2 Q306",
@@ -203,7 +205,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2012 PHY2 Q307",
@@ -211,7 +213,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2012 PHY2 Q308",
@@ -219,7 +221,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2012 PHY2 Q309",
@@ -302,7 +304,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2013,
@@ -314,7 +316,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY2 Q102",
@@ -322,7 +324,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY2 Q103",
@@ -330,7 +332,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY2 Q104",
@@ -338,7 +340,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY2 Q105",
@@ -346,7 +348,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY2 Q106",
@@ -354,7 +356,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY2 Q107",
@@ -362,7 +364,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY2 Q108",
@@ -370,7 +372,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY2 Q109",
@@ -386,7 +388,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY2 Q202",
@@ -394,7 +396,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY2 Q203",
@@ -402,7 +404,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY2 Q204",
@@ -410,7 +412,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY2 Q205",
@@ -418,7 +420,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY2 Q206",
@@ -426,7 +428,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY2 Q207",
@@ -434,7 +436,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY2 Q208",
@@ -442,7 +444,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY2 Q209",
@@ -458,7 +460,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY2 Q302",
@@ -466,7 +468,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY2 Q303",
@@ -474,7 +476,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY2 Q304",
@@ -482,7 +484,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY2 Q305",
@@ -490,7 +492,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2013 PHY2 Q306",
@@ -498,7 +500,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2013 PHY2 Q307",
@@ -506,7 +508,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2013 PHY2 Q308",
@@ -514,7 +516,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2013 PHY2 Q309",
@@ -597,7 +599,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2014,
@@ -609,7 +611,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY2 Q102",
@@ -617,7 +619,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY2 Q103",
@@ -625,7 +627,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY2 Q104",
@@ -633,7 +635,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY2 Q105",
@@ -641,7 +643,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY2 Q106",
@@ -649,7 +651,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY2 Q107",
@@ -657,7 +659,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY2 Q108",
@@ -665,7 +667,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY2 Q109",
@@ -681,7 +683,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY2 Q202",
@@ -689,7 +691,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY2 Q203",
@@ -697,7 +699,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY2 Q204",
@@ -705,7 +707,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY2 Q205",
@@ -713,7 +715,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY2 Q206",
@@ -721,7 +723,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY2 Q207",
@@ -729,7 +731,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY2 Q208",
@@ -737,7 +739,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY2 Q209",
@@ -753,7 +755,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY2 Q302",
@@ -761,7 +763,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY2 Q303",
@@ -769,7 +771,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY2 Q304",
@@ -777,7 +779,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2014 PHY2 Q305",
@@ -785,7 +787,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY2 Q306",
@@ -793,7 +795,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2014 PHY2 Q307",
@@ -801,7 +803,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2014 PHY2 Q308",
@@ -809,7 +811,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2014 PHY2 Q309",
@@ -892,7 +894,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2015,
@@ -904,7 +906,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY2 Q102",
@@ -912,7 +914,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY2 Q103",
@@ -920,7 +922,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY2 Q104",
@@ -928,7 +930,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY2 Q105",
@@ -936,7 +938,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY2 Q106",
@@ -944,7 +946,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY2 Q107",
@@ -952,7 +954,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY2 Q108",
@@ -960,7 +962,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY2 Q109",
@@ -976,7 +978,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY2 Q202",
@@ -984,7 +986,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY2 Q203",
@@ -992,7 +994,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY2 Q204",
@@ -1000,7 +1002,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY2 Q205",
@@ -1008,7 +1010,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY2 Q206",
@@ -1016,7 +1018,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY2 Q207",
@@ -1024,7 +1026,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY2 Q208",
@@ -1032,7 +1034,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY2 Q209",
@@ -1048,7 +1050,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY2 Q302",
@@ -1056,7 +1058,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY2 Q303",
@@ -1064,7 +1066,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY2 Q304",
@@ -1072,7 +1074,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY2 Q305",
@@ -1080,7 +1082,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY2 Q306",
@@ -1088,7 +1090,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY2 Q307",
@@ -1096,7 +1098,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY2 Q308",
@@ -1104,7 +1106,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY2 Q309",
@@ -1120,7 +1122,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY2 Q402",
@@ -1128,7 +1130,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY2 Q403",
@@ -1136,7 +1138,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY2 Q404",
@@ -1144,7 +1146,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2015 PHY2 Q405",
@@ -1152,7 +1154,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2015 PHY2 Q406",
@@ -1160,7 +1162,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2015 PHY2 Q407",
@@ -1168,7 +1170,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY2 Q408",
@@ -1176,7 +1178,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2015 PHY2 Q409",
@@ -1187,7 +1189,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2016,
@@ -1199,7 +1201,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY2 Q102",
@@ -1207,7 +1209,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY2 Q103",
@@ -1215,7 +1217,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY2 Q104",
@@ -1223,7 +1225,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY2 Q105",
@@ -1231,7 +1233,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY2 Q106",
@@ -1239,7 +1241,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY2 Q107",
@@ -1247,7 +1249,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY2 Q108",
@@ -1255,7 +1257,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY2 Q109",
@@ -1271,7 +1273,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY2 Q202",
@@ -1279,7 +1281,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY2 Q203",
@@ -1287,7 +1289,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY2 Q204",
@@ -1295,7 +1297,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY2 Q205",
@@ -1303,7 +1305,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY2 Q206",
@@ -1311,7 +1313,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY2 Q207",
@@ -1319,7 +1321,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY2 Q208",
@@ -1327,7 +1329,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY2 Q209",
@@ -1343,7 +1345,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY2 Q302",
@@ -1351,7 +1353,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY2 Q303",
@@ -1359,7 +1361,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY2 Q304",
@@ -1367,7 +1369,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY2 Q305",
@@ -1375,7 +1377,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY2 Q306",
@@ -1383,7 +1385,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY2 Q307",
@@ -1391,7 +1393,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY2 Q308",
@@ -1399,7 +1401,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY2 Q309",
@@ -1415,7 +1417,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY2 Q402",
@@ -1423,7 +1425,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2016 PHY2 Q403",
@@ -1431,7 +1433,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY2 Q404",
@@ -1439,7 +1441,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2016 PHY2 Q405",
@@ -1447,7 +1449,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY2 Q406",
@@ -1455,7 +1457,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2016 PHY2 Q407",
@@ -1463,7 +1465,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY2 Q408",
@@ -1471,7 +1473,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2016 PHY2 Q409",
@@ -1482,7 +1484,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2017,
@@ -1494,7 +1496,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY2 Q102",
@@ -1502,7 +1504,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY2 Q103",
@@ -1510,7 +1512,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY2 Q104",
@@ -1518,7 +1520,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY2 Q105",
@@ -1526,7 +1528,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY2 Q106",
@@ -1534,7 +1536,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY2 Q107",
@@ -1542,7 +1544,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY2 Q108",
@@ -1550,7 +1552,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY2 Q109",
@@ -1566,7 +1568,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY2 Q202",
@@ -1574,7 +1576,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY2 Q203",
@@ -1582,7 +1584,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY2 Q204",
@@ -1590,7 +1592,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY2 Q205",
@@ -1598,7 +1600,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY2 Q206",
@@ -1606,7 +1608,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY2 Q207",
@@ -1614,7 +1616,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY2 Q208",
@@ -1622,7 +1624,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY2 Q209",
@@ -1638,7 +1640,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY2 Q302",
@@ -1646,7 +1648,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY2 Q303",
@@ -1654,7 +1656,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY2 Q304",
@@ -1662,7 +1664,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY2 Q305",
@@ -1670,7 +1672,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY2 Q306",
@@ -1678,7 +1680,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY2 Q307",
@@ -1694,7 +1696,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY2 Q309",
@@ -1710,7 +1712,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY2 Q402",
@@ -1718,7 +1720,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY2 Q403",
@@ -1726,7 +1728,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY2 Q404",
@@ -1734,7 +1736,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY2 Q405",
@@ -1742,7 +1744,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2017 PHY2 Q406",
@@ -1750,7 +1752,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2017 PHY2 Q407",
@@ -1758,7 +1760,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2017 PHY2 Q408",
@@ -1766,7 +1768,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2017 PHY2 Q409",
@@ -1777,7 +1779,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2018,
@@ -1789,7 +1791,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY2 Q102",
@@ -1797,7 +1799,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY2 Q103",
@@ -1805,7 +1807,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY2 Q104",
@@ -1813,7 +1815,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY2 Q105",
@@ -1821,7 +1823,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY2 Q106",
@@ -1829,7 +1831,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY2 Q107",
@@ -1837,7 +1839,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY2 Q108",
@@ -1845,7 +1847,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY2 Q109",
@@ -1861,7 +1863,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY2 Q202",
@@ -1869,7 +1871,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY2 Q203",
@@ -1877,7 +1879,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY2 Q204",
@@ -1885,7 +1887,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY2 Q205",
@@ -1893,7 +1895,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY2 Q206",
@@ -1901,7 +1903,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY2 Q207",
@@ -1909,7 +1911,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY2 Q208",
@@ -1917,7 +1919,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY2 Q209",
@@ -1933,7 +1935,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY2 Q302",
@@ -1941,7 +1943,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY2 Q303",
@@ -1949,7 +1951,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY2 Q304",
@@ -1957,7 +1959,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY2 Q305",
@@ -1965,7 +1967,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY2 Q306",
@@ -1973,7 +1975,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY2 Q307",
@@ -1981,7 +1983,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY2 Q308",
@@ -1989,7 +1991,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY2 Q309",
@@ -2005,7 +2007,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY2 Q402",
@@ -2013,7 +2015,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2018 PHY2 Q403",
@@ -2021,7 +2023,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY2 Q404",
@@ -2029,7 +2031,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2018 PHY2 Q405",
@@ -2037,7 +2039,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY2 Q406",
@@ -2045,7 +2047,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY2 Q407",
@@ -2053,7 +2055,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2018 PHY2 Q408",
@@ -2061,7 +2063,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2018 PHY2 Q409",
@@ -2072,7 +2074,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2019,
@@ -2084,7 +2086,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY2 Q102",
@@ -2092,7 +2094,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY2 Q103",
@@ -2100,7 +2102,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY2 Q104",
@@ -2108,7 +2110,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY2 Q105",
@@ -2116,7 +2118,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY2 Q106",
@@ -2124,7 +2126,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY2 Q107",
@@ -2132,7 +2134,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY2 Q108",
@@ -2140,7 +2142,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY2 Q109",
@@ -2156,7 +2158,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY2 Q202",
@@ -2164,7 +2166,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY2 Q203",
@@ -2172,7 +2174,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY2 Q204",
@@ -2180,7 +2182,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY2 Q205",
@@ -2188,7 +2190,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY2 Q206",
@@ -2196,7 +2198,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY2 Q207",
@@ -2204,7 +2206,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY2 Q208",
@@ -2212,7 +2214,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY2 Q209",
@@ -2228,7 +2230,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY2 Q302",
@@ -2236,7 +2238,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY2 Q303",
@@ -2244,7 +2246,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY2 Q304",
@@ -2252,7 +2254,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY2 Q305",
@@ -2260,7 +2262,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY2 Q306",
@@ -2268,7 +2270,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY2 Q307",
@@ -2276,7 +2278,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY2 Q308",
@@ -2284,7 +2286,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY2 Q309",
@@ -2300,7 +2302,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY2 Q402",
@@ -2308,7 +2310,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY2 Q403",
@@ -2316,7 +2318,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY2 Q404",
@@ -2324,7 +2326,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY2 Q405",
@@ -2332,7 +2334,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2019 PHY2 Q406",
@@ -2340,7 +2342,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2019 PHY2 Q407",
@@ -2348,7 +2350,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2019 PHY2 Q408",
@@ -2356,7 +2358,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2019 PHY2 Q409",
@@ -2367,7 +2369,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2020,
@@ -2379,7 +2381,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY2 Q102",
@@ -2387,7 +2389,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY2 Q103",
@@ -2395,7 +2397,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY2 Q104",
@@ -2403,7 +2405,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY2 Q105",
@@ -2411,7 +2413,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY2 Q106",
@@ -2419,7 +2421,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY2 Q107",
@@ -2427,7 +2429,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY2 Q108",
@@ -2435,7 +2437,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY2 Q109",
@@ -2451,7 +2453,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY2 Q202",
@@ -2459,7 +2461,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY2 Q203",
@@ -2467,7 +2469,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY2 Q204",
@@ -2475,7 +2477,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY2 Q205",
@@ -2483,7 +2485,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY2 Q206",
@@ -2491,7 +2493,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY2 Q207",
@@ -2499,7 +2501,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY2 Q208",
@@ -2507,7 +2509,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY2 Q209",
@@ -2523,7 +2525,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY2 Q302",
@@ -2531,7 +2533,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY2 Q303",
@@ -2539,7 +2541,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY2 Q304",
@@ -2547,7 +2549,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY2 Q305",
@@ -2555,7 +2557,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY2 Q306",
@@ -2563,7 +2565,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY2 Q307",
@@ -2571,7 +2573,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY2 Q308",
@@ -2579,7 +2581,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY2 Q309",
@@ -2595,7 +2597,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY2 Q402",
@@ -2603,7 +2605,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY2 Q403",
@@ -2611,7 +2613,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2020 PHY2 Q404",
@@ -2619,7 +2621,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY2 Q405",
@@ -2627,7 +2629,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY2 Q406",
@@ -2635,7 +2637,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2020 PHY2 Q407",
@@ -2643,7 +2645,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2020 PHY2 Q408",
@@ -2651,7 +2653,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2020 PHY2 Q409",
@@ -2662,7 +2664,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2021,
@@ -2674,7 +2676,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY2 Q102",
@@ -2682,7 +2684,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY2 Q103",
@@ -2690,7 +2692,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY2 Q104",
@@ -2698,7 +2700,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY2 Q105",
@@ -2706,7 +2708,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY2 Q106",
@@ -2714,7 +2716,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY2 Q107",
@@ -2722,7 +2724,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY2 Q108",
@@ -2730,7 +2732,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY2 Q109",
@@ -2746,7 +2748,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY2 Q202",
@@ -2754,7 +2756,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY2 Q203",
@@ -2762,7 +2764,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY2 Q204",
@@ -2770,7 +2772,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY2 Q205",
@@ -2778,7 +2780,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY2 Q206",
@@ -2786,7 +2788,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY2 Q207",
@@ -2794,7 +2796,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY2 Q208",
@@ -2802,7 +2804,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY2 Q209",
@@ -2818,7 +2820,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY2 Q302",
@@ -2826,7 +2828,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY2 Q303",
@@ -2834,7 +2836,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY2 Q304",
@@ -2842,7 +2844,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY2 Q305",
@@ -2850,7 +2852,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY2 Q306",
@@ -2858,7 +2860,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY2 Q307",
@@ -2866,7 +2868,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY2 Q308",
@@ -2874,7 +2876,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY2 Q309",
@@ -2890,7 +2892,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY2 Q402",
@@ -2898,7 +2900,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY2 Q403",
@@ -2906,7 +2908,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY2 Q404",
@@ -2914,7 +2916,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY2 Q405",
@@ -2922,7 +2924,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2021 PHY2 Q406",
@@ -2930,7 +2932,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2021 PHY2 Q407",
@@ -2938,7 +2940,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2021 PHY2 Q408",
@@ -2946,7 +2948,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2021 PHY2 Q409",
@@ -2957,7 +2959,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2022,
@@ -2969,7 +2971,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY2 Q102",
@@ -2977,7 +2979,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY2 Q103",
@@ -2985,7 +2987,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY2 Q104",
@@ -2993,7 +2995,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY2 Q105",
@@ -3001,7 +3003,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY2 Q106",
@@ -3009,7 +3011,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY2 Q107",
@@ -3017,7 +3019,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY2 Q108",
@@ -3025,7 +3027,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY2 Q109",
@@ -3041,7 +3043,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY2 Q202",
@@ -3049,7 +3051,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY2 Q203",
@@ -3057,7 +3059,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY2 Q204",
@@ -3065,7 +3067,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY2 Q205",
@@ -3073,7 +3075,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY2 Q206",
@@ -3081,7 +3083,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY2 Q207",
@@ -3089,7 +3091,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY2 Q208",
@@ -3097,7 +3099,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY2 Q209",
@@ -3113,7 +3115,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY2 Q302",
@@ -3121,7 +3123,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY2 Q303",
@@ -3129,7 +3131,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY2 Q304",
@@ -3137,7 +3139,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY2 Q305",
@@ -3145,7 +3147,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY2 Q306",
@@ -3153,7 +3155,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY2 Q307",
@@ -3161,7 +3163,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY2 Q308",
@@ -3169,7 +3171,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY2 Q309",
@@ -3185,7 +3187,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY2 Q402",
@@ -3193,7 +3195,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY2 Q403",
@@ -3201,7 +3203,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY2 Q404",
@@ -3209,7 +3211,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2022 PHY2 Q405",
@@ -3217,7 +3219,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY2 Q406",
@@ -3225,7 +3227,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2022 PHY2 Q407",
@@ -3233,7 +3235,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2022 PHY2 Q408",
@@ -3241,7 +3243,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2022 PHY2 Q409",
@@ -3252,7 +3254,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2023,
@@ -3264,7 +3266,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY2 Q102",
@@ -3272,7 +3274,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY2 Q103",
@@ -3280,7 +3282,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY2 Q104",
@@ -3288,7 +3290,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY2 Q105",
@@ -3296,7 +3298,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY2 Q106",
@@ -3304,7 +3306,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY2 Q107",
@@ -3312,7 +3314,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY2 Q108",
@@ -3320,7 +3322,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY2 Q109",
@@ -3336,7 +3338,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY2 Q202",
@@ -3344,7 +3346,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY2 Q203",
@@ -3352,7 +3354,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY2 Q204",
@@ -3360,7 +3362,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY2 Q205",
@@ -3368,7 +3370,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY2 Q206",
@@ -3376,7 +3378,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY2 Q207",
@@ -3384,7 +3386,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY2 Q208",
@@ -3392,7 +3394,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY2 Q209",
@@ -3408,7 +3410,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY2 Q302",
@@ -3416,7 +3418,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY2 Q303",
@@ -3424,7 +3426,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY2 Q304",
@@ -3432,7 +3434,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY2 Q305",
@@ -3440,7 +3442,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY2 Q306",
@@ -3448,7 +3450,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY2 Q307",
@@ -3456,7 +3458,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY2 Q308",
@@ -3464,7 +3466,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY2 Q309",
@@ -3480,7 +3482,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY2 Q402",
@@ -3488,7 +3490,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY2 Q403",
@@ -3496,7 +3498,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2023 PHY2 Q404",
@@ -3504,7 +3506,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY2 Q405",
@@ -3512,7 +3514,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2023 PHY2 Q406",
@@ -3520,7 +3522,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY2 Q407",
@@ -3528,7 +3530,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2023 PHY2 Q408",
@@ -3536,7 +3538,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2023 PHY2 Q409",
@@ -3547,7 +3549,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2024,
@@ -3559,7 +3561,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY2 Q102",
@@ -3567,7 +3569,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY2 Q103",
@@ -3575,7 +3577,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY2 Q104",
@@ -3583,7 +3585,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY2 Q105",
@@ -3591,7 +3593,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY2 Q106",
@@ -3599,7 +3601,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY2 Q107",
@@ -3607,7 +3609,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY2 Q108",
@@ -3615,7 +3617,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY2 Q109",
@@ -3631,7 +3633,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY2 Q202",
@@ -3639,7 +3641,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY2 Q203",
@@ -3647,7 +3649,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY2 Q204",
@@ -3655,7 +3657,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY2 Q205",
@@ -3663,7 +3665,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY2 Q206",
@@ -3671,7 +3673,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY2 Q207",
@@ -3679,7 +3681,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY2 Q208",
@@ -3687,7 +3689,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY2 Q209",
@@ -3703,7 +3705,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY2 Q302",
@@ -3711,7 +3713,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY2 Q303",
@@ -3719,7 +3721,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY2 Q304",
@@ -3727,7 +3729,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY2 Q305",
@@ -3735,7 +3737,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY2 Q306",
@@ -3743,7 +3745,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY2 Q307",
@@ -3751,7 +3753,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY2 Q308",
@@ -3759,7 +3761,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY2 Q309",
@@ -3775,7 +3777,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY2 Q402",
@@ -3783,7 +3785,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY2 Q403",
@@ -3791,7 +3793,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY2 Q404",
@@ -3799,7 +3801,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2024 PHY2 Q405",
@@ -3807,7 +3809,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY2 Q406",
@@ -3815,7 +3817,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2024 PHY2 Q407",
@@ -3823,7 +3825,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2024 PHY2 Q408",
@@ -3831,7 +3833,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2024 PHY2 Q409",
@@ -3842,7 +3844,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     },
     {
       "year": 2025,
@@ -3854,7 +3856,7 @@ window.APP_CONFIG = {
           "label": "1.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY2 Q102",
@@ -3862,7 +3864,7 @@ window.APP_CONFIG = {
           "label": "1.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY2 Q103",
@@ -3870,7 +3872,7 @@ window.APP_CONFIG = {
           "label": "1.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY2 Q104",
@@ -3878,7 +3880,7 @@ window.APP_CONFIG = {
           "label": "1.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY2 Q105",
@@ -3886,7 +3888,7 @@ window.APP_CONFIG = {
           "label": "1.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY2 Q106",
@@ -3894,7 +3896,7 @@ window.APP_CONFIG = {
           "label": "1.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY2 Q107",
@@ -3902,7 +3904,7 @@ window.APP_CONFIG = {
           "label": "1.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY2 Q108",
@@ -3910,7 +3912,7 @@ window.APP_CONFIG = {
           "label": "1.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY2 Q109",
@@ -3926,7 +3928,7 @@ window.APP_CONFIG = {
           "label": "2.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY2 Q202",
@@ -3934,7 +3936,7 @@ window.APP_CONFIG = {
           "label": "2.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY2 Q203",
@@ -3942,7 +3944,7 @@ window.APP_CONFIG = {
           "label": "2.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY2 Q204",
@@ -3950,7 +3952,7 @@ window.APP_CONFIG = {
           "label": "2.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY2 Q205",
@@ -3958,7 +3960,7 @@ window.APP_CONFIG = {
           "label": "2.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY2 Q206",
@@ -3966,7 +3968,7 @@ window.APP_CONFIG = {
           "label": "2.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY2 Q207",
@@ -3974,7 +3976,7 @@ window.APP_CONFIG = {
           "label": "2.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY2 Q208",
@@ -3982,7 +3984,7 @@ window.APP_CONFIG = {
           "label": "2.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY2 Q209",
@@ -3998,7 +4000,7 @@ window.APP_CONFIG = {
           "label": "3.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY2 Q302",
@@ -4006,7 +4008,7 @@ window.APP_CONFIG = {
           "label": "3.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY2 Q303",
@@ -4014,7 +4016,7 @@ window.APP_CONFIG = {
           "label": "3.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY2 Q304",
@@ -4022,7 +4024,7 @@ window.APP_CONFIG = {
           "label": "3.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY2 Q305",
@@ -4030,7 +4032,7 @@ window.APP_CONFIG = {
           "label": "3.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY2 Q306",
@@ -4038,7 +4040,7 @@ window.APP_CONFIG = {
           "label": "3.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY2 Q307",
@@ -4046,7 +4048,7 @@ window.APP_CONFIG = {
           "label": "3.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY2 Q308",
@@ -4054,7 +4056,7 @@ window.APP_CONFIG = {
           "label": "3.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY2 Q309",
@@ -4070,7 +4072,7 @@ window.APP_CONFIG = {
           "label": "4.1",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY2 Q402",
@@ -4078,7 +4080,7 @@ window.APP_CONFIG = {
           "label": "4.2",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY2 Q403",
@@ -4086,7 +4088,7 @@ window.APP_CONFIG = {
           "label": "4.3",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "A"
         },
         {
           "id": "DSE-2025 PHY2 Q404",
@@ -4094,7 +4096,7 @@ window.APP_CONFIG = {
           "label": "4.4",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY2 Q405",
@@ -4102,7 +4104,7 @@ window.APP_CONFIG = {
           "label": "4.5",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY2 Q406",
@@ -4110,7 +4112,7 @@ window.APP_CONFIG = {
           "label": "4.6",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "B"
         },
         {
           "id": "DSE-2025 PHY2 Q407",
@@ -4118,7 +4120,7 @@ window.APP_CONFIG = {
           "label": "4.7",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "D"
         },
         {
           "id": "DSE-2025 PHY2 Q408",
@@ -4126,7 +4128,7 @@ window.APP_CONFIG = {
           "label": "4.8",
           "type": "mc",
           "fullMarks": 1,
-          "answer": null
+          "answer": "C"
         },
         {
           "id": "DSE-2025 PHY2 Q409",
@@ -4137,7 +4139,7 @@ window.APP_CONFIG = {
           "marksFromSource": false
         }
       ],
-      "note": "卷二：各部多項選擇題（s.1–s.8）選答案並按需要「標為錯」；各部結構題（s.9）輸入得分。"
+      "note": "卷二：各部多項選擇題（s.1–s.8）選 A–D，系統會對照評卷參考自動批改；無答案的題（已刪題／2012–2014 丁部）請用「標為錯」。各部結構題（s.9）輸入得分。"
     }
   ]
 };
