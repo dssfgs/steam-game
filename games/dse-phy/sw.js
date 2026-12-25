@@ -1,4 +1,4 @@
-const CACHE = "dse-phy-v5";
+const CACHE = "dse-phy-v6";
 const ASSETS = [
   "./index.html",
   "./data-1a.js",
