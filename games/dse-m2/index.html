@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="zh-HK" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#1e4a7a">
+<title>HKDSE 數學 M2 成績記錄（學生版・CMI／EMI）</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+:root{--bg:#f3f1ec;--card:#fffcf7;--fg:#1a1c1f;--muted:#5c6168;--line:#d9d4cb;--pri:#1e4a7a;--ok:#2f6b4f;--warn:#8a5a18;--bad:#9b3a32;--chip:#e4ebf4}
+[data-theme=dark]{--bg:#0e1116;--card:#171b22;--fg:#ece8e1;--muted:#a8aeb6;--line:#2c333d;--pri:#8fb0d6;--chip:#243044}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 "Noto Sans TC","PingFang HK","Microsoft JhengHei",sans-serif;background:var(--bg);color:var(--fg)}
+header{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--line);padding:10px 12px;display:flex;gap:8px;align-items:center}
+h1{font-size:16px;margin:0;flex:1}
+nav{display:flex;gap:4px;overflow-x:auto;padding:6px 12px;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:49px;z-index:49}
+nav button{white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--fg);padding:8px 12px;border-radius:999px;cursor:pointer;font-size:14px;min-height:40px}
+nav button[aria-current=page]{background:var(--pri);color:#fff;border-color:var(--pri)}
+main{padding:12px;max-width:760px;margin:0 auto 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin-bottom:12px}
+.card h2{font-size:16px;margin:0 0 10px}
+.btn{background:var(--pri);color:#fff;border:0;padding:10px 14px;border-radius:8px;cursor:pointer;font:inherit;min-height:44px}
+.btn.sec{background:transparent;color:var(--fg);border:1px solid var(--line)}
+.btn.block{width:100%}
+label{display:block;font-size:13px;color:var(--muted);margin:8px 0 3px}
+input,select,textarea{width:100%;padding:10px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--fg);font:inherit}
+.grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(140px,1fr))}
+.badge{display:inline-block;padding:2px 8px;border-radius:999px;font-size:12px;background:var(--chip);color:var(--pri)}
+.badge.ok{background:#dcfce7;color:#166534}.badge.warn{background:#fef3c7;color:#92400e}.badge.bad{background:#fee2e2;color:#991b1b}
+.muted{color:var(--muted);font-size:13px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.papers{display:grid;gap:8px}
+.paperbtn{display:block;width:100%;text-align:left;border:1px solid var(--line);background:var(--bg);border-radius:12px;padding:12px;cursor:pointer;font:inherit;color:var(--fg)}
+.paperbtn.sel{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri) inset}
+.qcard{border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px;background:var(--bg)}
+.qcard.wrong{background:#fbecea;border-color:#e8b4ae}
+.qhead{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:8px}
+.qid{font-size:11px;color:var(--muted)}
+.hud{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--card);border-top:1px solid var(--line);padding:10px 12px calc(12px + env(safe-area-inset-bottom,0px))}
+body.has-hud{padding-bottom:108px}
+#toast{position:fixed;left:50%;transform:translateX(-50%);top:96px;z-index:99;width:min(92%,440px);pointer-events:none}
+.tst{background:#111827;color:#fff;padding:11px 14px;border-radius:10px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left}
+pre.code{max-height:420px;overflow:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px;font-size:11px;white-space:pre-wrap}
+footer.note{padding:8px 12px 20px;text-align:center}
+footer.note button{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+</style>
+</head>
+<body>
+<header>
+  <div style="flex:1;min-width:0">
+    <div class="muted" id="kicker" style="font-size:11px;letter-spacing:.12em">HKDSE MATH M2 · CMI / EMI</div>
+    <h1 id="appTitle">M2 成績記錄（學生版）</h1>
+  </div>
+  <span id="syncBadge" class="badge">本機已存</span>
+</header>
+<nav id="nav"></nav>
+<main id="app"></main>
+<div id="hud" class="hud" hidden></div>
+<div id="toast"></div>
+<footer class="note"><button type="button" id="teacherLink">老師匯出</button></footer>
+
+<script src="data.js"></script>
+<script src="config.js"></script>
+<script>
+'use strict';
+var CFG = window.APP_CONFIG || {papers:[]};
+var SCHEMA = 1;
+var APP_VERSION = 'm2-student-1.0';
+var PAPER_ID = 'm2';
+var PAPER_NAME = 'M2';
+var K = {
+  rec:'dse_m2_records', queue:'dse_m2_sync_queue', stu:'dse_m2_student',
+  draft:'dse_m2_draft', set:'dse_m2_settings', medium:'dse_m2_medium'
+};
+var PLACEHOLDER_URL = 'PASTE_M2_APPS_SCRIPT_WEB_APP_URL_HERE';
+var PLACEHOLDER_KEY = 'PASTE_M2_SYNC_KEY_HERE';
+var I18N = {
+  CMI: {
+    lang:'zh-HK', kicker:'HKDSE MATH M2 · CMI', title:'M2 成績記錄（學生版）',
+    teacher:'老師匯出', navHome:'填寫', navRecords:'我的紀錄', navHelp:'說明',
+    yourInfo:'① 你的資料', infoHint:'請填班別和學號。姓名可留空。',
+    cls:'班別', cno:'學號', dname:'姓名（選填）', clsPh:'例如 6A', cnoPh:'例如 1 或 01', namePh:'可留空',
+    pickMedium:'② 選應考語言', cmiBtn:'CMI 中文卷', emiBtn:'EMI English paper',
+    cmiHint:'題目編號相同，介面以中文顯示。', emiHint:'Same question IDs; interface in English.',
+    pickYear:'③ 選年份', year:'年份', start:'開始輸入成績',
+    syncTitle:'同步狀態', syncOff:'老師尚未設定 M2 Google Sheet。成績會先存在這部機。',
+    syncOn:'已設定 M2 雲端同步。提交後會自動上載。', pending:'待同步', syncNow:'立即同步',
+    needStudent:'請先填班別和學號', needMedium:'請先選 CMI 或 EMI',
+    back:'返回', autoSave:'輸入會自動儲存在本機。', marksHint:'結構題：輸入得分。低於滿分視為錯題；留空不算錯。',
+    score:'得分（留空＝未輸入）', full:'滿分', qPrefix:'第 ', qSuffix:' 題',
+    filled:'已填', wrongN:'錯題', submit:'提交本卷', needOne:'請至少輸入一題',
+    submitted:'已提交', again:'再填另一卷', viewRec:'查看紀錄', noWrong:'本卷沒有錯題。',
+    savedLocal:'成績已存在本機。M2 同步尚未設定，不會上載到任何試算表。',
+    savedSync:'成績已存在本機，並會上載到老師的 M2 Google 試算表。',
+    records:'我的紀錄', none:'尚未提交。', time:'時間', paper:'卷', wrong:'錯題', sync:'同步',
+    synced:'已同步', failed:'失敗', waiting:'待同步',
+    helpTitle:'使用說明',
+    help:['填班別、學號（姓名可留空）。','選 CMI 中文卷或 EMI English paper。題目編號相同。','選年份（2012–2026）。','輸入每題得分。低於滿分視為錯題；留空代表未輸入，不算錯。','按「提交本卷」。成績先存在本機。'],
+    helpNote:'本頁支援 CMI 與 EMI。M2 是結構題卷，沒有選擇題自動批改。',
+    teacherTitle:'老師匯出', teacherHint:'請輸入 M2 同步密鑰。尚未部署時可輸入任意非空字串以匯出本機紀錄。',
+    teacherKey:'M2 syncKey', enter:'進入', needKey:'請輸入密鑰', badKey:'密鑰不符',
+    exportTitle:'老師匯出 m2-wrong JSON',
+    exportHint:'錯題規則：結構題得分低於滿分；留空不算錯。同一學生同一年以最新一次提交為準。',
+    exLocal:'匯出本機 m2-wrong JSON', exSheet:'從 Google Sheet 下載',
+    downloadedLocal:'已下載 m2-wrong.json（本機紀錄）。可交給本機 M2 匯入流程。',
+    noSheet:'尚未設定 M2 Web App URL。可先匯出本機 JSON。',
+    reading:'正在從 M2 試算表讀取…', readFail:'讀取失敗：',
+    downloadedSheet:'已下載 m2-wrong.json（Google Sheet）。',
+    syncSet:'同步設定（老師）',
+    syncSetHint:'正式使用請改 games/dse-m2/config.js。這裡只覆寫這部瀏覽器。目前請保持佔位字串。',
+    urlLabel:'M2 Web App URL', keyLabel:'M2 syncKey', noOther:'不要填物理科或數學科 URL 或密鑰。',
+    saveSync:'儲存設定', testConn:'測試連線', savedBrowser:'已儲存這部瀏覽器的同步設定',
+    badUrl:'請貼上 Google Apps Script URL', notReady:'尚未設定有效的 M2 URL／密鑰',
+    testing:'測試中…', connOk:'連線成功', connBad:'回應異常',
+    deployTitle:'部署步驟摘要',
+    deploy:['另建 M2 Google 試算表（不要用物理科或數學科那份）。','擴充功能 → Apps Script，貼上本資料夾的 Code.gs。','改 SYNC_KEY，執行 setupSheets。','部署為網頁應用程式：執行身分「我」、存取「任何人」。','把 /exec URL 和密鑰貼到 config.js。'],
+    downloadGs:'下載 Code.gs', localBadge:'本機已存', offline:'離線', syncing:'同步中…',
+    pendingN:'待同步 ', failN:'同步失敗 ', savedPending:'本機已存 · 待同步 ',
+    noSyncToast:'尚未設定 M2 同步，成績仍存在本機', syncingToast:'正在同步',
+    studentId:'學生編號：', missingPaper:'找不到試卷', saveFail:'本機儲存失敗：',
+    fillClass:'請填班別', fillNo:'請填學號', noRange:'學號必須介乎 1 至 50'
+  },
+  EMI: {
+    lang:'en', kicker:'HKDSE MATH M2 · EMI', title:'M2 marks (student)',
+    teacher:'Teacher export', navHome:'Enter', navRecords:'My records', navHelp:'Help',
+    yourInfo:'① Your details', infoHint:'Enter class and class number. Name is optional.',
+    cls:'Class', cno:'Class number', dname:'Name (optional)', clsPh:'e.g. 6A', cnoPh:'e.g. 1 or 01', namePh:'Optional',
+    pickMedium:'② Paper language', cmiBtn:'CMI 中文卷', emiBtn:'EMI English paper',
+    cmiHint:'題目編號相同，介面以中文顯示。', emiHint:'Same question IDs; interface in English.',
+    pickYear:'③ Year', year:'Year', start:'Start entering marks',
+    syncTitle:'Sync status', syncOff:'The M2 Google Sheet is not set up yet. Marks stay on this device.',
+    syncOn:'M2 cloud sync is configured. Submissions upload automatically.', pending:'Pending', syncNow:'Sync now',
+    needStudent:'Please enter class and class number', needMedium:'Please choose CMI or EMI',
+    back:'Back', autoSave:'Entries are saved on this device.', marksHint:'Structured questions: enter the score. Below full marks is wrong; blank is not wrong.',
+    score:'Score (blank = not entered)', full:'Full marks', qPrefix:'Question ', qSuffix:'',
+    filled:'Entered', wrongN:'Wrong', submit:'Submit this paper', needOne:'Enter at least one question',
+    submitted:'Submitted', again:'Enter another paper', viewRec:'View records', noWrong:'No wrong questions on this paper.',
+    savedLocal:'Marks are saved on this device. M2 sync is not configured, so nothing is uploaded.',
+    savedSync:'Marks are saved on this device and will upload to the teacher M2 Google Sheet.',
+    records:'My records', none:'No submissions yet.', time:'Time', paper:'Paper', wrong:'Wrong', sync:'Sync',
+    synced:'Synced', failed:'Failed', waiting:'Pending',
+    helpTitle:'How to use',
+    help:['Enter class and class number (name optional).','Choose CMI or EMI. Question IDs stay the same.','Choose a year (2012–2026).','Enter each score. Below full marks is wrong; blank is not wrong.','Press Submit this paper. Marks are saved on this device first.'],
+    helpNote:'This page supports both CMI and EMI. M2 is a structured paper; there is no multiple-choice auto-marking.',
+    teacherTitle:'Teacher export', teacherHint:'Enter the M2 sync key. Until M2 sync is deployed, any non-empty string unlocks local export.',
+    teacherKey:'M2 syncKey', enter:'Enter', needKey:'Enter the key', badKey:'Key does not match',
+    exportTitle:'Teacher export m2-wrong JSON',
+    exportHint:'Wrong rule: a structured score below full marks is wrong; blank is not wrong. Latest submission per student and year is kept.',
+    exLocal:'Export local m2-wrong JSON', exSheet:'Download from Google Sheet',
+    downloadedLocal:'Downloaded m2-wrong.json (this device). Give it to the local M2 importer.',
+    noSheet:'M2 Web App URL is not set. Export the local JSON first.',
+    reading:'Reading the M2 spreadsheet…', readFail:'Read failed: ',
+    downloadedSheet:'Downloaded m2-wrong.json (Google Sheet).',
+    syncSet:'Sync settings (teacher)',
+    syncSetHint:'For class use, edit games/dse-m2/config.js. This only overrides this browser. Keep the placeholders until M2 sync exists.',
+    urlLabel:'M2 Web App URL', keyLabel:'M2 syncKey', noOther:'Do not paste a physics or maths URL or key.',
+    saveSync:'Save settings', testConn:'Test connection', savedBrowser:'Saved sync settings for this browser',
+    badUrl:'Paste a Google Apps Script URL', notReady:'No valid M2 URL / key yet',
+    testing:'Testing…', connOk:'Connected', connBad:'Unexpected response',
+    deployTitle:'Deployment summary',
+    deploy:['Create a new M2 Google Sheet (not the physics or maths sheets).','Extensions → Apps Script, paste Code.gs from this folder.','Change SYNC_KEY, then run setupSheets.','Deploy as a web app: execute as me, access anyone.','Paste the /exec URL and key into config.js.'],
+    downloadGs:'Download Code.gs', localBadge:'Saved locally', offline:'Offline', syncing:'Syncing…',
+    pendingN:'Pending ', failN:'Sync failed ', savedPending:'Saved locally · pending ',
+    noSyncToast:'M2 sync is not configured; marks stay on this device', syncingToast:'Syncing',
+    studentId:'Student ID: ', missingPaper:'Paper not found', saveFail:'Could not save locally: ',
+    fillClass:'Enter class', fillNo:'Enter class number', noRange:'Class number must be 1 to 50'
+  }
+};
+
+function LS(k,d){ try{ var v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } }
+function SS(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); return {ok:true}; }catch(e){ return {ok:false,error:String(e)}; } }
+function uuid(){
+  if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return 'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,function(c){ var r=Math.random()*16|0,v=c==='x'?r:(r&0x3|0x8); return v.toString(16); });
+}
+function nowISO(){ return new Date().toISOString(); }
+function esc(s){ return String(s==null?'':s).replace(/[&<>"']/g,function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function toast(msg){
+  var box=document.getElementById('toast'); box.innerHTML='';
+  var d=document.createElement('div'); d.className='tst'; d.textContent=msg; box.appendChild(d);
+  setTimeout(function(){ if(d.parentNode) d.remove(); }, 1800);
+}
+function medium(){
+  var m = LS(K.medium, 'CMI');
+  return m==='EMI' ? 'EMI' : 'CMI';
+}
+function setMedium(m){ SS(K.medium, m==='EMI'?'EMI':'CMI'); applyChrome(); }
+function T(){ return I18N[medium()]; }
+function applyChrome(){
+  var t=T();
+  document.documentElement.lang=t.lang;
+  document.getElementById('kicker').textContent=t.kicker;
+  document.getElementById('appTitle').textContent=t.title;
+  document.getElementById('teacherLink').textContent=t.teacher;
+  document.title = medium()==='EMI' ? 'HKDSE Mathematics M2 marks (student · EMI)' : 'HKDSE 數學 M2 成績記錄（學生版・CMI）';
+}
+function cfgSync(){ return window.M2_SYNC_CONFIG || {}; }
+function isPlaceholder(v){
+  v = String(v||'').trim();
+  return !v || v.indexOf('PASTE_')>=0 || v===PLACEHOLDER_URL || v===PLACEHOLDER_KEY;
+}
+function settings(){
+  var s = LS(K.set, null) || {};
+  var url = s.url || cfgSync().webAppUrl || '';
+  var key = s.key || cfgSync().syncKey || '';
+  return { url:String(url).trim(), key:String(key).trim() };
+}
+function syncReady(){
+  var st = settings();
+  return !isPlaceholder(st.url) && /^https:\/\/script\.google\.com\//.test(st.url) && !isPlaceholder(st.key);
+}
+function years(){ return (CFG.papers||[]).map(function(p){ return p.year; }); }
+function getPaper(year){ return (CFG.papers||[]).filter(function(p){ return +p.year===+year; })[0]; }
+function student(){ return LS(K.stu, null); }
+function records(){ return LS(K.rec, []); }
+function queue(){ return LS(K.queue, []); }
+function pendingCount(){ return queue().filter(function(q){ return q.status!=='synced'; }).length; }
+
+function padNo(n){
+  var s=String(n).trim();
+  if(/^\d+$/.test(s)){ var v=String(parseInt(s,10)); return v.length<2 ? '0'+v : v; }
+  return s;
+}
+function makeStudentId(cls, classNo){
+  var c=String(cls||'').trim();
+  var n=String(classNo||'').trim();
+  if(/^\d+[A-Za-z]-\d+$/i.test(n) || /^[0-9][A-Za-z]-/.test(n)) return n.toUpperCase().replace(/-(\d+)$/, function(_,d){ return '-'+padNo(d); });
+  return c + '-' + padNo(n);
+}
+function validateStudent(s){
+  var t=T(), e=[];
+  if(!s || !String(s.class||'').trim()) e.push(t.fillClass);
+  var n=String(s && s.classNo || '').trim();
+  if(!n) e.push(t.fillNo);
+  else if(/^\d+$/.test(n)){
+    var v=parseInt(n,10); if(!(v>=1 && v<=50)) e.push(t.noRange);
+  }
+  return { valid:!e.length, errors:e };
+}
+
+function isWrong(it, e){
+  if(!e) return false;
+  if(e.m==null || e.m==='') return false;
+  return Number(e.m) < Number(it.fullMarks);
+}
+function entered(it, e){
+  if(!e) return false;
+  return e.m!=null && e.m!=='';
+}
+function qTitle(it){
+  var t=T();
+  var n=String(it.q || it.label || '').replace(/^Q0?/, '');
+  return t.qPrefix + n + t.qSuffix;
+}
+function clampMark(raw, full){
+  if(raw==='' || raw==null) return '';
+  var n=Number(raw);
+  if(!isFinite(n) || n<0) n=0;
+  if(n>full) n=full;
+  return n;
+}
+
+var SYNC={ timer:null, running:false, backoff:[5000,15000,45000,120000,300000], max:5 };
+function enqueue(id){
+  var q=queue();
+  if(q.filter(function(x){ return x.attemptId===id; }).length) return;
+  q.push({ attemptId:id, status:'pending', attempts:0, lastError:'', lastAt:null });
+  SS(K.queue,q); renderSyncUI();
+}
+function setRecStatus(id, st, extra){
+  var recs=records();
+  recs.forEach(function(r){ if(r.attemptId===id){ r.syncStatus=st; if(extra) for(var k in extra) r[k]=extra[k]; } });
+  SS(K.rec, recs);
+}
+function postJson(body){
+  var st=settings();
+  if(!syncReady()) return Promise.resolve({ ok:false, code:'NO_URL', message:'M2 Web App URL is not configured' });
+  var ctl=new AbortController(), to=setTimeout(function(){ ctl.abort(); }, 30000);
+  return fetch(st.url, {
+    method:'POST',
+    headers:{ 'Content-Type':'text/plain;charset=utf-8' },
+    body:JSON.stringify(body),
+    signal:ctl.signal,
+    redirect:'follow'
+  }).then(function(r){ return r.text(); })
+    .then(function(t){ try{ return JSON.parse(t); }catch(e){ return { ok:false, code:'BAD_RESPONSE', message:'Bad response' }; } })
+    .catch(function(e){ return { ok:false, code:(e.name==='AbortError'?'TIMEOUT':'NETWORK_ERROR'), message:String(e) }; })
+    .finally(function(){ clearTimeout(to); });
+}
+function postRecord(rec){
+  var st=settings();
+  return postJson({ syncKey:st.key, record:rec, paper:rec.paperId });
+}
+function syncOnce(){
+  if(SYNC.running) return Promise.resolve();
+  if(!syncReady()){ renderSyncUI(); return Promise.resolve(); }
+  var q=queue().filter(function(x){ return x.status!=='synced' && x.attempts<SYNC.max; });
+  if(!q.length){ renderSyncUI(); return Promise.resolve(); }
+  SYNC.running=true; renderSyncUI(T().syncing);
+  var item=q[0], rec=records().filter(function(r){ return r.attemptId===item.attemptId; })[0];
+  if(!rec){
+    SS(K.queue, queue().filter(function(x){ return x.attemptId!==item.attemptId; }));
+    SYNC.running=false; return Promise.resolve();
+  }
+  return postRecord(rec).then(function(res){
+    var all=queue(), it=all.filter(function(x){ return x.attemptId===item.attemptId; })[0];
+    if(it){
+      it.attempts++; it.lastAt=nowISO();
+      if(res && res.ok===true){
+        it.status='synced'; it.lastError='';
+        setRecStatus(item.attemptId,'synced',{ syncedAt:nowISO() });
+      } else {
+        it.status=(it.attempts>=SYNC.max)?'failed':'pending';
+        it.lastError=(res && ((res.code||res.error||'')+': '+(res.message||''))) || 'error';
+        setRecStatus(item.attemptId, it.status, { lastSyncError:it.lastError });
+      }
+    }
+    SS(K.queue, all); SYNC.running=false; renderSyncUI();
+    var left=queue().filter(function(x){ return x.status==='pending' && x.attempts<SYNC.max; });
+    if(left.length){
+      var d=SYNC.backoff[Math.min(left[0].attempts, SYNC.backoff.length-1)];
+      clearTimeout(SYNC.timer); SYNC.timer=setTimeout(syncOnce, d);
+    }
+  });
+}
+function resetRetries(){
+  var q=queue();
+  q.forEach(function(x){ if(x.status!=='synced'){ x.status='pending'; x.attempts=0; } });
+  SS(K.queue,q);
+}
+function renderSyncUI(txt){
+  var t=T();
+  var b=document.getElementById('syncBadge');
+  var n=pendingCount(), failed=queue().filter(function(x){ return x.status==='failed'; }).length;
+  if(txt){ b.textContent=txt; b.className='badge'; }
+  else if(!syncReady()){ b.textContent= n? t.savedPending+n : t.localBadge; b.className='badge'; }
+  else if(!navigator.onLine){ b.textContent=t.offline; b.className='badge warn'; }
+  else if(failed){ b.textContent=t.failN+failed; b.className='badge bad'; }
+  else if(n){ b.textContent=t.pendingN+n; b.className='badge warn'; }
+  else { b.textContent=t.localBadge; b.className='badge ok'; }
+}
+window.addEventListener('online', function(){ if(syncReady()){ resetRetries(); syncOnce(); } });
+window.addEventListener('offline', function(){ renderSyncUI(); });
+
+function pages(){ var t=T(); return [['home',t.navHome],['records',t.navRecords],['help',t.navHelp]]; }
+var cur='home';
+var ui={ year:null, teacher:false };
+
+function go(p){
+  cur=p; ui.teacher=false;
+  applyChrome();
+  renderNav();
+  document.querySelectorAll('#nav button').forEach(function(b){ b.setAttribute('aria-current', b.dataset.p===p?'page':'false'); });
+  hideHud();
+  var m=document.getElementById('app'); m.innerHTML='';
+  ({ home:pgHome, entry:pgEntry, done:pgDone, records:pgRecords, help:pgHelp, teacher:pgTeacher })[p](m);
+  window.scrollTo(0,0); renderSyncUI();
+}
+window.go=go;
+
+function hideHud(){
+  var h=document.getElementById('hud');
+  h.hidden=true;
+  h.innerHTML='';
+  document.body.classList.remove('has-hud');
+}
+function showHud(html){
+  var h=document.getElementById('hud');
+  h.hidden=false; h.innerHTML=html;
+  document.body.classList.add('has-hud');
+}
+function renderNav(){
+  document.getElementById('nav').innerHTML=pages().map(function(p){
+    return '<button data-p="'+p[0]+'" onclick="go(\''+p[0]+'\')">'+p[1]+'</button>';
+  }).join('');
+}
+
+function studentFieldsHTML(){
+  var t=T();
+  var s=student()||{ class:'', classNo:'', displayName:'' };
+  return '<div class="card"><h2>'+esc(t.yourInfo)+'</h2>'+
+    '<p class="muted">'+esc(t.infoHint)+'</p>'+
+    '<div class="grid">'+
+      '<div><label for="cls">'+esc(t.cls)+'</label><input id="cls" value="'+esc(s.class||'')+'" placeholder="'+esc(t.clsPh)+'" autocomplete="off"></div>'+
+      '<div><label for="cno">'+esc(t.cno)+'</label><input id="cno" value="'+esc(s.classNo||'')+'" placeholder="'+esc(t.cnoPh)+'" inputmode="numeric"></div>'+
+      '<div><label for="dname">'+esc(t.dname)+'</label><input id="dname" value="'+esc(s.displayName||'')+'" placeholder="'+esc(t.namePh)+'"></div>'+
+    '</div>'+
+    '<p class="muted" id="sidHint"></p></div>';
+}
+function readStudentForm(){
+  return {
+    class: (document.getElementById('cls')||{}).value || '',
+    classNo: (document.getElementById('cno')||{}).value || '',
+    displayName: (document.getElementById('dname')||{}).value || ''
+  };
+}
+function commitStudent(){
+  var s=readStudentForm();
+  s.class=String(s.class).trim();
+  s.classNo=String(s.classNo).trim();
+  s.displayName=String(s.displayName).trim();
+  var v=validateStudent(s);
+  var hint=document.getElementById('sidHint');
+  if(!v.valid){ if(hint) hint.textContent=v.errors.join('；'); return null; }
+  s.classNo= /^\d+$/.test(s.classNo) ? padNo(s.classNo) : s.classNo;
+  s.studentId=makeStudentId(s.class, s.classNo);
+  SS(K.stu, s);
+  if(hint) hint.textContent=T().studentId+s.studentId;
+  return s;
+}
+
+function draftKey(stu, year, med){ return (stu&&stu.studentId||'')+'|'+PAPER_ID+'|'+year+'|'+(med||medium()); }
+function loadDraft(stu, year, med){
+  var all=LS(K.draft, {});
+  return all[draftKey(stu,year,med)] || { items:{} };
+}
+function saveDraft(stu, year, med, draft){
+  var all=LS(K.draft, {});
+  all[draftKey(stu,year,med)]=draft;
+  SS(K.draft, all);
+}
+
+function pgHome(m){
+  var t=T();
+  if(!ui.year){
+    var ys=years(); ui.year=ys[ys.length-1]||2012;
+  }
+  var med=medium();
+  m.innerHTML =
+    studentFieldsHTML()+
+    '<div class="card"><h2>'+esc(t.pickMedium)+'</h2>'+
+      '<div class="papers" id="mediumPick">'+
+        '<button type="button" class="paperbtn'+(med==='CMI'?' sel':'')+'" data-m="CMI"><b>'+esc(t.cmiBtn)+'</b><div class="muted">'+esc(t.cmiHint)+'</div></button>'+
+        '<button type="button" class="paperbtn'+(med==='EMI'?' sel':'')+'" data-m="EMI"><b>'+esc(t.emiBtn)+'</b><div class="muted">'+esc(t.emiHint)+'</div></button>'+
+      '</div></div>'+
+    '<div class="card"><h2>'+esc(t.pickYear)+'</h2>'+
+      '<label for="yr">'+esc(t.year)+'</label><select id="yr">'+
+        years().map(function(y){ return '<option value="'+y+'"'+(+ui.year===+y?' selected':'')+'>'+y+'</option>'; }).join('')+
+      '</select>'+
+      '<p class="row" style="margin-top:12px"><button class="btn block" id="startBtn">'+esc(t.start)+'</button></p>'+
+    '</div>'+
+    '<div class="card"><h2>'+esc(t.syncTitle)+'</h2>'+
+      '<p class="muted">'+(syncReady()?esc(t.syncOn):esc(t.syncOff))+'</p>'+
+      '<p>'+esc(t.pending)+'：<b>'+pendingCount()+'</b></p>'+
+      '<div class="row"><button class="btn sec" id="syncNow">'+esc(t.syncNow)+'</button></div>'+
+    '</div>';
+  commitStudent();
+  ['cls','cno','dname'].forEach(function(id){
+    document.getElementById(id).addEventListener('change', commitStudent);
+    document.getElementById(id).addEventListener('input', commitStudent);
+  });
+  document.getElementById('mediumPick').onclick=function(e){
+    var b=e.target.closest('[data-m]'); if(!b) return;
+    setMedium(b.dataset.m);
+    go('home');
+  };
+  document.getElementById('yr').onchange=function(){ ui.year=+this.value; };
+  document.getElementById('startBtn').onclick=function(){
+    var s=commitStudent();
+    if(!s){ toast(t.needStudent); return; }
+    if(medium()!=='CMI' && medium()!=='EMI'){ toast(t.needMedium); return; }
+    ui.year=+document.getElementById('yr').value;
+    go('entry');
+  };
+  document.getElementById('syncNow').onclick=function(){
+    if(!syncReady()){ toast(t.noSyncToast); renderSyncUI(); return; }
+    resetRetries(); syncOnce(); toast(t.syncingToast);
+  };
+}
+
+function pgEntry(m){
+  var t=T();
+  var s=student();
+  if(!s || !validateStudent(s).valid){ toast(t.needStudent); return go('home'); }
+  var paper=getPaper(ui.year);
+  if(!paper){ toast(t.missingPaper); return go('home'); }
+  var draft=loadDraft(s, ui.year, medium());
+  if(!draft.items) draft.items={};
+  m.innerHTML =
+    '<div class="card"><h2>'+esc(s.studentId)+(s.displayName?'　'+esc(s.displayName):'')+'</h2>'+
+      '<p class="muted">'+esc(PAPER_NAME)+' · '+esc(medium())+' · '+paper.year+' · '+paper.items.length+'</p>'+
+      '<p class="muted">'+esc(t.marksHint)+' '+esc(t.autoSave)+'</p>'+
+      '<div class="row"><button class="btn sec" id="backHome">'+esc(t.back)+'</button></div></div>'+
+    '<div id="qlist"></div>';
+  document.getElementById('backHome').onclick=function(){ go('home'); };
+  drawQuestions(paper, draft, s);
+}
+
+function drawQuestions(paper, draft, s){
+  var t=T();
+  var box=document.getElementById('qlist');
+  var html='';
+  paper.items.forEach(function(it){
+    var e=draft.items[it.id]||{};
+    var wrong=isWrong(it,e);
+    html+='<div class="qcard'+(wrong?' wrong':'')+'" data-q="'+esc(it.id)+'">'+
+      '<div class="qhead"><div><b>'+esc(qTitle(it))+'</b><div class="qid">'+esc(it.id)+'</div></div>'+
+      '<span class="badge">'+esc(t.full)+' '+it.fullMarks+'</span></div>'+
+      '<label>'+esc(t.score)+'</label><input data-m="1" type="number" inputmode="decimal" step="0.5" min="0" max="'+it.fullMarks+'" value="'+(e.m==null||e.m===''?'':e.m)+'">'+
+      '</div>';
+  });
+  box.innerHTML=html;
+  function applyField(ev){
+    var card=ev.target.closest('.qcard'); if(!card) return;
+    var id=card.dataset.q;
+    var it=paper.items.filter(function(x){ return x.id===id; })[0];
+    draft.items[id]=draft.items[id]||{};
+    if(ev.target.matches('input[data-m]')){
+      var clamped=clampMark(ev.target.value, it.fullMarks);
+      draft.items[id].m=clamped;
+      if(ev.type==='change' && ev.target.value!=='' && String(clamped)!==String(ev.target.value)){
+        ev.target.value=clamped;
+      }
+    } else {
+      return;
+    }
+    saveDraft(s, ui.year, medium(), draft);
+    refreshHud(paper, draft);
+    card.classList.toggle('wrong', isWrong(it, draft.items[id]));
+  }
+  box.onchange=applyField;
+  box.oninput=function(ev){ if(ev.target.matches('input[data-m]')) applyField(ev); };
+  refreshHud(paper, draft);
+}
+
+function refreshHud(paper, draft){
+  var t=T();
+  var filled=0, wrong=0;
+  paper.items.forEach(function(it){
+    var e=draft.items[it.id];
+    if(entered(it,e)) filled++;
+    if(isWrong(it,e)) wrong++;
+  });
+  var hud=document.getElementById('hud');
+  var status=document.getElementById('hudStatus');
+  var btn=document.getElementById('submitBtn');
+  if(hud && !hud.hidden && status && btn){
+    status.textContent=t.filled+' '+filled+' / '+paper.items.length+' · '+t.wrongN+' '+wrong;
+    btn.onclick=function(){ submitPaper(paper, draft); };
+    return;
+  }
+  showHud('<div class="row" style="justify-content:space-between"><span class="muted" id="hudStatus">'+esc(t.filled)+' '+filled+' / '+paper.items.length+' · '+esc(t.wrongN)+' '+wrong+'</span>'+
+    '<button class="btn" id="submitBtn">'+esc(t.submit)+'</button></div>');
+  document.getElementById('submitBtn').onclick=function(){ submitPaper(paper, draft); };
+}
+function flushMarksFromDom(paper, draft){
+  document.querySelectorAll('.qcard').forEach(function(card){
+    var id=card.dataset.q;
+    var it=paper.items.filter(function(x){ return x.id===id; })[0];
+    if(!it) return;
+    draft.items[id]=draft.items[id]||{};
+    var box=card.querySelector('input[data-m]');
+    if(box) draft.items[id].m=clampMark(box.value, it.fullMarks);
+  });
+}
+
+function submitPaper(paper, draft){
+  var t=T();
+  var s=student();
+  if(!s || !validateStudent(s).valid){ toast(t.needStudent); return go('home'); }
+  flushMarksFromDom(paper, draft);
+  saveDraft(s, ui.year, medium(), draft);
+  var items=paper.items.map(function(it){
+    var e=draft.items[it.id]||{};
+    var row={ id:it.id, label:it.label, type:'marks', fullMarks:it.fullMarks };
+    row.m = (e.m==null||e.m==='') ? null : Number(e.m);
+    row.wrong=isWrong(it, e);
+    return row;
+  });
+  var filled=items.filter(function(it){ return it.m!=null; }).length;
+  if(!filled){ toast(t.needOne); return; }
+  var wrong=items.filter(function(it){ return it.wrong; }).map(function(it){ return it.id; });
+  var rec={
+    attemptId: uuid(),
+    appVersion: APP_VERSION,
+    schemaVersion: SCHEMA,
+    student: { studentId:s.studentId, class:s.class, classNo:s.classNo, displayName:s.displayName||'' },
+    year: paper.year,
+    paperId: PAPER_ID,
+    paperName: PAPER_NAME,
+    medium: medium(),
+    appId: 'm2',
+    items: items,
+    enteredCount: filled,
+    wrongCount: wrong.length,
+    wrongQuestions: wrong,
+    submittedAt: nowISO(),
+    syncStatus: syncReady() ? 'pending' : 'local'
+  };
+  var recs=records(); recs.push(rec);
+  var w=SS(K.rec, recs);
+  if(!w.ok){ toast(t.saveFail+w.error); return; }
+  if(syncReady()) enqueue(rec.attemptId);
+  try{ localStorage.setItem('dse_m2_last', rec.attemptId); }catch(e){}
+  toast(t.submitted+' '+PAPER_NAME+' '+paper.year);
+  if(syncReady()) syncOnce();
+  go('done');
+}
+
+function pgDone(m){
+  var t=T();
+  var id=localStorage.getItem('dse_m2_last')||'';
+  var rec=records().filter(function(r){ return r.attemptId===id; })[0] || records().slice(-1)[0];
+  if(!rec){ return go('home'); }
+  var s=rec.student||{};
+  m.innerHTML='<div class="card"><h2>'+esc(t.submitted)+'</h2>'+
+    '<p>'+esc(s.studentId||'')+(s.displayName?'　'+esc(s.displayName):'')+'</p>'+
+    '<p>'+esc(rec.paperName)+' · '+esc(rec.medium||'')+' · '+rec.year+'</p>'+
+    '<p>'+esc(t.filled)+' '+rec.enteredCount+' · '+esc(t.wrongN)+' '+rec.wrongCount+'</p>'+
+    '<p class="muted">'+(((rec.wrongQuestions||[]).map(esc).join('；')) || esc(t.noWrong))+'</p>'+
+    '<p class="muted">'+(syncReady()?esc(t.savedSync):esc(t.savedLocal))+'</p>'+
+    '<div class="row"><button class="btn" onclick="go(\'home\')">'+esc(t.again)+'</button>'+
+    '<button class="btn sec" onclick="go(\'records\')">'+esc(t.viewRec)+'</button></div></div>';
+}
+
+function pgRecords(m){
+  var t=T();
+  var recs=records().slice().reverse();
+  m.innerHTML='<div class="card"><h2>'+esc(t.records)+'</h2>'+
+    (recs.length? '<table><tr><th>'+esc(t.time)+'</th><th>'+esc(t.paper)+'</th><th>'+esc(t.wrong)+'</th><th>'+esc(t.sync)+'</th></tr>'+
+      recs.map(function(r){
+        var st=r.syncStatus==='synced'?t.synced: r.syncStatus==='failed'?t.failed: r.syncStatus==='local'?t.localBadge:t.waiting;
+        return '<tr><td>'+esc((r.submittedAt||'').replace('T',' ').slice(0,16))+'</td><td>'+esc(r.paperName)+' '+esc(r.medium||'')+' '+r.year+'</td><td>'+r.wrongCount+'</td><td>'+st+'</td></tr>';
+      }).join('')+'</table>'
+      : '<p class="muted">'+esc(t.none)+'</p>')+
+    '</div>';
+}
+
+function pgHelp(m){
+  var t=T();
+  m.innerHTML='<div class="card"><h2>'+esc(t.helpTitle)+'</h2><ol>'+
+    t.help.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+
+    '</ol><p class="muted">'+esc(t.helpNote)+'</p></div>';
+}
+
+function teacherUnlocked(){ return sessionStorage.getItem('dse_m2_teacher')==='1'; }
+function pgTeacher(m){
+  var t=T();
+  ui.teacher=true;
+  document.querySelectorAll('#nav button').forEach(function(b){ b.setAttribute('aria-current','false'); });
+  hideHud();
+  if(!teacherUnlocked()){
+    m.innerHTML='<div class="card"><h2>'+esc(t.teacherTitle)+'</h2>'+
+      '<p class="muted">'+esc(t.teacherHint)+'</p>'+
+      '<label>'+esc(t.teacherKey)+'</label><input id="tKey" type="password" autocomplete="off">'+
+      '<p class="row" style="margin-top:10px"><button class="btn" id="tUnlock">'+esc(t.enter)+'</button></p></div>';
+    document.getElementById('tUnlock').onclick=function(){
+      var typed=document.getElementById('tKey').value.trim();
+      var expect=settings().key;
+      if(isPlaceholder(expect)){
+        if(!typed){ toast(t.needKey); return; }
+        sessionStorage.setItem('dse_m2_teacher','1');
+        sessionStorage.setItem('dse_m2_teacher_key', typed);
+        go('teacher');
+        return;
+      }
+      if(typed!==expect){ toast(t.badKey); return; }
+      sessionStorage.setItem('dse_m2_teacher','1');
+      go('teacher');
+    };
+    return;
+  }
+  var st=settings();
+  m.innerHTML=
+    '<div class="card"><h2>'+esc(t.exportTitle)+'</h2>'+
+      '<p class="muted">'+esc(t.exportHint)+'</p>'+
+      '<div class="row">'+
+        '<button class="btn" id="exLocal">'+esc(t.exLocal)+'</button>'+
+        '<button class="btn" id="exSheet">'+esc(t.exSheet)+'</button>'+
+      '</div>'+
+      '<p class="muted" id="exMsg"></p>'+
+      '<pre class="code" id="exOut"></pre></div>'+
+    '<div class="card"><h2>'+esc(t.syncSet)+'</h2>'+
+      '<p class="muted">'+esc(t.syncSetHint)+'</p>'+
+      '<label>'+esc(t.urlLabel)+'</label><input id="uUrl" value="'+esc(isPlaceholder(st.url)?'':st.url)+'" placeholder="https://script.google.com/macros/s/…/exec">'+
+      '<label>'+esc(t.keyLabel)+'</label><input id="uKey" value="'+esc(isPlaceholder(st.key)?'':st.key)+'">'+
+      '<p class="muted">'+esc(t.noOther)+'</p>'+
+      '<div class="row"><button class="btn" id="saveSync">'+esc(t.saveSync)+'</button><button class="btn sec" id="testConn">'+esc(t.testConn)+'</button></div>'+
+      '<div id="tMsg"></div></div>'+
+    '<div class="card"><h2>'+esc(t.deployTitle)+'</h2><ol>'+
+      t.deploy.map(function(x){ return '<li>'+esc(x)+'</li>'; }).join('')+
+    '</ol><p><a href="Code.gs" download>'+esc(t.downloadGs)+'</a></p></div>';
+  document.getElementById('exLocal').onclick=exportLocalWrong;
+  document.getElementById('exSheet').onclick=exportSheetWrong;
+  document.getElementById('saveSync').onclick=function(){
+    var url=document.getElementById('uUrl').value.trim();
+    var key=document.getElementById('uKey').value.trim();
+    if(url && url.indexOf('script.google.com')<0){ toast(t.badUrl); return; }
+    SS(K.set, { url:url, key:key });
+    toast(t.savedBrowser);
+    if(syncReady()){ resetRetries(); syncOnce(); }
+  };
+  document.getElementById('testConn').onclick=function(){
+    if(!syncReady()){ document.getElementById('tMsg').innerHTML='<p class="badge warn">'+esc(t.notReady)+'</p>'; return; }
+    document.getElementById('tMsg').innerHTML='<p class="muted">'+esc(t.testing)+'</p>';
+    postJson({ action:'ping', type:'ping', syncKey:settings().key }).then(function(j){
+      document.getElementById('tMsg').innerHTML=(j&&j.ok && j.service==='dse-m2-sync')
+        ? '<p class="badge ok">'+esc(t.connOk)+'</p>'
+        : '<p class="badge bad">'+esc(t.connBad)+(j&&j.service?' ('+esc(j.service)+')':'')+'</p>';
+    });
+  };
+}
+
+function latestLocalRecords(){
+  var map={};
+  records().forEach(function(r){
+    var sid=(r.student&&r.student.studentId)||'';
+    if(!sid) return;
+    var key=sid+'|'+r.paperId+'|'+r.year;
+    var prev=map[key];
+    if(!prev || String(r.submittedAt)>=String(prev.submittedAt)) map[key]=r;
+  });
+  return Object.keys(map).map(function(k){ return map[k]; });
+}
+function aggregateWrong(recs){
+  var students={}, order=[];
+  recs.forEach(function(r){
+    var s=r.student||{};
+    var sid=s.studentId; if(!sid) return;
+    if(!students[sid]){
+      students[sid]={ student_id:sid, student_name:s.displayName||'', class:s.class||'', wrong:[], set:{} };
+      order.push(sid);
+    }
+    var st=students[sid];
+    if(s.displayName && !st.student_name) st.student_name=s.displayName;
+    if(s.class && !st.class) st.class=s.class;
+    (r.wrongQuestions||[]).forEach(function(id){
+      if(!st.set[id]){ st.set[id]=1; st.wrong.push(id); }
+    });
+  });
+  order.sort();
+  return order.map(function(sid){
+    var st=students[sid];
+    return { student_id:st.student_id, student_name:st.student_name, class:st.class, wrong_questions:st.wrong };
+  });
+}
+function downloadJson(name, obj){
+  var blob=new Blob([JSON.stringify(obj,null,2)], {type:'application/json'});
+  var a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; a.click();
+}
+function exportPayload(students, note){
+  return {
+    note: note || 'M2 marks export (M2)',
+    subject: 'dse-m2',
+    app: 'dse-m2',
+    paper: 'm2',
+    exportedAt: nowISO(),
+    students: students
+  };
+}
+function exportLocalWrong(){
+  var payload=exportPayload(aggregateWrong(latestLocalRecords()), 'M2 marks export (local device)');
+  document.getElementById('exOut').textContent=JSON.stringify(payload,null,2);
+  downloadJson('m2-wrong.json', payload);
+  document.getElementById('exMsg').textContent=T().downloadedLocal;
+}
+function exportSheetWrong(){
+  if(!syncReady()){
+    document.getElementById('exMsg').textContent=T().noSheet;
+    return;
+  }
+  document.getElementById('exMsg').textContent=T().reading;
+  postJson({ action:'exportWrong', syncKey:settings().key }).then(function(j){
+    if(!j || !j.ok){
+      document.getElementById('exMsg').textContent=T().readFail+((j&& (j.message||j.code))||'error');
+      return;
+    }
+    var payload=exportPayload(j.students || [], j.note || 'M2 marks export (Google Sheet)');
+    payload.exportedAt = j.exportedAt || nowISO();
+    document.getElementById('exOut').textContent=JSON.stringify(payload,null,2);
+    downloadJson('m2-wrong.json', payload);
+    document.getElementById('exMsg').textContent=T().downloadedSheet;
+  });
+}
+
+document.getElementById('teacherLink').onclick=function(){ go('teacher'); };
+if(new URLSearchParams(location.search).get('teacher')==='1') cur='teacher';
+
+(function init(){
+  applyChrome();
+  renderNav();
+  go(cur);
+  if('serviceWorker' in navigator){ navigator.serviceWorker.register('sw.js').catch(function(){}); }
+})();
+</script>
+</body>
+</html>

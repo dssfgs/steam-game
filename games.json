@@ -149,6 +149,25 @@
     "updated": "2026-12-24"
   },
   {
+    "id": "dse-m2",
+    "folder": "dse-m2",
+    "title": "HKDSE 數學 M2 成績記錄（學生版・CMI／EMI）",
+    "subject": [
+      "數學 M2"
+    ],
+    "year": "2026",
+    "author": "",
+    "desc": "CMI 及 EMI。學生自行填班別學號，選年份，輸入結構題得分。得分低於滿分視為錯題；留空不算錯。成績暫存本機，尚未設定 M2 Google Sheet。2012–2026。",
+    "thumb": "games/dse-m2/thumb.svg",
+    "tags": [
+      "CMI",
+      "EMI",
+      "成績記錄",
+      "錯題"
+    ],
+    "updated": "2026-12-25"
+  },
+  {
     "id": "dse-6a-error-library",
     "folder": "dse-6a-error-library",
     "title": "6A 個人錯題簿書架",

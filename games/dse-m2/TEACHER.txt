@@ -1,0 +1,4 @@
+M2 同步尚未設定。請保持 config.js 的佔位字串，直到另建 M2 Google Sheet、Apps Script 與 sync key。
+不要填物理科或數學科 URL／密鑰。
+老師匯出：games/dse-m2/index.html?teacher=1 ，下載 m2-wrong.json。
+詳細步驟見 README.md。
