@@ -387,7 +387,7 @@ function pgEntry(m){
   m.innerHTML =
     '<div class="card"><h2>'+esc(s.studentId)+(s.displayName?'　'+esc(s.displayName):'')+'</h2>'+
       '<p class="muted">'+esc(meta.name)+' · '+paper.year+' · '+paper.items.length+' 題</p>'+
-      (hasMC?'<div class="warnbox"><strong>注意：</strong>選擇題未有官方答案，系統不會自動判斷對錯。答錯的題請剔「標為錯」。</div>':'')+
+      (hasMC?'<div class="warnbox"><strong>注意：</strong>選擇題會對照官方答案自動判斷對錯。沒有官方答案的題（已刪題，以及 2012–2014 卷二丁部）請剔「標為錯」。</div>':'')+
       '<p class="muted">'+esc(meta.hint)+' 輸入會自動儲存在本機。</p>'+
       '<div class="row"><button class="btn sec" id="backHome">返回</button></div></div>'+
     '<div id="qlist"></div>';
@@ -559,7 +559,7 @@ function pgHelp(m){
   m.innerHTML='<div class="card"><h2>使用說明</h2><ol>'+
     '<li>填班別、學號（姓名可留空）。</li>'+
     '<li>選卷一甲部、卷一乙部或卷二，再選年份。</li>'+
-    '<li>選擇題：選 A–D；答錯請剔「標為錯」。系統不會自動對答案。</li>'+
+    '<li>選擇題：選 A–D，系統會對照官方答案自動判斷對錯。沒有官方答案的題（已刪題，以及 2012–2014 卷二丁部）請剔「標為錯」。</li>'+
     '<li>結構題：輸入得分。低於滿分視為錯題；留空代表未輸入，不算錯。</li>'+
     '<li>按「提交本卷」。成績先存在本機，再同步到老師的物理科 Google Sheet。</li>'+
     '</ol><p class="muted">本頁只支援 CMI（中文）物理卷。年份 2012–2025。</p></div>';
@@ -594,7 +594,7 @@ function pgTeacher(m){
   var st=settings();
   m.innerHTML=
     '<div class="card"><h2>老師匯出 phy-wrong JSON</h2>'+
-      '<p class="muted">錯題規則：選擇題只計「標為錯」；結構題得分低於滿分；留空不算錯。同一學生同一卷同一年以最新一次提交為準，再把各卷錯題合併。</p>'+
+      '<p class="muted">錯題規則：選擇題所選 A–D 會與官方答案核對，不符即算錯；亦可剔「標為錯」。沒有官方答案的題只計「標為錯」。結構題得分低於滿分；留空不算錯。同一學生同一卷同一年以最新一次提交為準，再把各卷錯題合併。</p>'+
       '<div class="row">'+
         '<button class="btn" id="exLocal">匯出本機 phy-wrong JSON</button>'+
         '<button class="btn" id="exSheet">從 Google Sheet 下載</button>'+
