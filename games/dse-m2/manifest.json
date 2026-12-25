@@ -1,0 +1,12 @@
+{
+  "name": "HKDSE 數學 M2 成績記錄（學生版・CMI／EMI）",
+  "short_name": "M2成績",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f3f1ec",
+  "theme_color": "#1e4a7a",
+  "lang": "zh-HK",
+  "icons": [
+    { "src": "favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ]
+}
