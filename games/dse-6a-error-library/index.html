@@ -14,10 +14,11 @@
     { "imports": {
       "three": "https://cdn.jsdelivr.net/npm/three@0.165.0/build/three.module.js",
       "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.165.0/examples/jsm/",
-      "./js/world.js": "./js/world.js?v=0f4e912",
-      "./js/books.js": "./js/books.js?v=0f4e912",
-      "./js/cat.js": "./js/cat.js?v=0f4e912",
-      "./js/app.js": "./js/app.js?v=0f4e912"
+      "./js/world.js": "./js/world.js?v=pdfhub26",
+      "./js/books.js": "./js/books.js?v=pdfhub26",
+      "./js/cat.js": "./js/cat.js?v=pdfhub26",
+      "./js/app.js": "./js/app.js?v=pdfhub26",
+      "./js/pdf-reader.js": "./js/pdf-reader.js?v=pdfhub26"
     } }
   </script>
   <style>
@@ -271,6 +272,13 @@
     .r-body { position: relative; flex: 1; background: #fff; }
     .r-wait { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; color: var(--soft); font-weight: 700; }
     #rFrame { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+    #rPages {
+      position: absolute; inset: 0; overflow: auto; background: #525659; padding: 12px 0 20px;
+    }
+    #rPages canvas {
+      display: block; margin: 0 auto 12px; background: #fff;
+      box-shadow: 0 1px 4px rgba(0,0,0,.28);
+    }
     #rOut { font-size: 12px; font-weight: 700; color: #24456a; text-decoration: none; margin-right: 6px; }
 
     #fade { position: fixed; inset: 0; background: radial-gradient(circle at 50% 45%, #fff9ee, #ffe6bf); opacity: 0; pointer-events: none; transition: opacity .5s; }
@@ -371,12 +379,13 @@
       </header>
       <div class="r-body">
         <p class="r-wait" id="rWait">載入 PDF…</p>
+        <div id="rPages" hidden></div>
         <iframe id="rFrame" title="錯題簿 PDF"></iframe>
       </div>
     </div>
   </div>
   <div id="fade"></div>
   <div class="loading" id="loading">整理書架中 <i></i><i></i><i></i></div>
-  <script type="module" src="js/app.js?v=0f4e912"></script>
+  <script type="module" src="js/app.js?v=pdfhub26"></script>
 </body>
 </html>

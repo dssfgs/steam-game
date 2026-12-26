@@ -12,6 +12,7 @@ import {
   collectAllYears, rebuildYearFloors,
 } from './books.js';
 import { createCat, DEFAULT_FUR } from './cat.js';
+import { framedInSandbox, renderPdfPages } from './pdf-reader.js?v=pdfhub26';
 
 const FUR_KEY = 'dse6a-cat-fur';
 const FUR_OPTIONS = [
@@ -652,20 +653,53 @@ function closeDesk() {
   selected = null;
   if (state === 'book') setState('shelf');
 }
+let pdfRenderToken = 0;
+
 function openPdfViewer(item) {
   const url = pdfUrl(item);
   $('rSub').textContent = `${item.class} · ${yearDisplayName(item.year)}`;
   $('rTitle').textContent = `學號 ${item.student_id} 錯題簿`;
   $('rOut').href = url;
   $('rWait').hidden = false;
+  $('rWait').textContent = '載入 PDF…';
   const frame = $('rFrame');
-  frame.onload = () => { $('rWait').hidden = true; };
-  frame.src = url;
+  const pages = $('rPages');
+  const token = ++pdfRenderToken;
   $('reader').hidden = false;
+
+  // Chrome's PDF plugin cannot run inside the hub's sandboxed iframe, so draw pages ourselves.
+  if (framedInSandbox()) {
+    frame.hidden = true;
+    frame.onload = null;
+    frame.src = 'about:blank';
+    pages.hidden = false;
+    pages.replaceChildren();
+    renderPdfPages(pages, url, token, () => pdfRenderToken)
+      .then(() => {
+        if (token === pdfRenderToken) $('rWait').hidden = true;
+      })
+      .catch((err) => {
+        if (token !== pdfRenderToken) return;
+        console.error('[library] pdf render', err);
+        $('rWait').hidden = false;
+        $('rWait').textContent = '未能顯示 PDF，請用「新分頁開啟」。';
+      });
+    return;
+  }
+
+  pages.hidden = true;
+  pages.replaceChildren();
+  frame.hidden = false;
+  frame.onload = () => { if (token === pdfRenderToken) $('rWait').hidden = true; };
+  frame.src = url;
 }
 function closePdfViewer() {
+  pdfRenderToken += 1;
   $('reader').hidden = true;
   $('rFrame').src = 'about:blank';
+  $('rPages').replaceChildren();
+  $('rPages').hidden = true;
+  $('rFrame').hidden = false;
 }
 
 /* ---------- picking ---------- */
