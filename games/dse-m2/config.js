@@ -12,8 +12,8 @@
  * ============================================================ */
 window.M2_SYNC_CONFIG = {
   // M2 Apps Script 網頁應用程式 URL（以 /exec 結尾）
-  webAppUrl: "PASTE_M2_APPS_SCRIPT_WEB_APP_URL_HERE",
+  webAppUrl: "https://script.google.com/macros/s/AKfycbzNMvK2lTaxcYH5uMuKbICgCQ_7g5c10wVyZeSOkO7p2wEW81WRFFFBn9XVC_aCf9c/exec",
 
   // 與之後部署的 M2 Code.gs SYNC_KEY 相同（不要用物理科或數學科密鑰）
-  syncKey: "PASTE_M2_SYNC_KEY_HERE"
+  syncKey: "m2-84af20bfbfd77fa0"
 };
