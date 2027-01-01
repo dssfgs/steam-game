@@ -16,8 +16,9 @@ js/
   reader.js           # 全螢幕閱讀器：題目目錄、做完剔號、縮放
   progress.js         # 做完邊題、睇到邊頁（只存喺本機 localStorage）
   pdf-reader.js       # pdf.js 載入、讀題號、畫頁
-  data.js, fur.js     # 兩個頁面共用：年份／等級、貓毛色
-  app.js, world.js, books.js, cat.js   # 貓貓走廊
+  shelf-cat.js        # 書架上面嘅三維貓：行位、跳去書、閒逛
+  data.js, fur.js, cat.js   # 兩個頁面共用：年份／等級／等級顏色、貓毛色、貓模型
+  app.js, world.js, books.js   # 貓貓走廊
 ```
 
 改咗 js 或 css 之後，要同步更新 `index.html` 同 `hall.html` 入面嘅 `?v=`。
@@ -44,6 +45,13 @@ python3 -m http.server 8765
 | `#/teacher/07/2024` | 教師睇 07 號 2024（唔會記錄進度） |
 
 閱讀器嘅題目目錄係由 PDF 每頁印住嘅出處讀出嚟，例如 `(DSE-2024 PI Q10)`。新 PDF 要保留呢個格式。
+
+## 書架隻貓同書色
+
+- 撳書：貓跳過去，封面揭開，再入閱讀器。再撳一次即刻開，唔使等。
+- 貓會跟滑鼠同方向鍵行，冇人理就自己閒逛，撳佢可以摸。
+- 冇 WebGL 就用平面貓，撳書直接開。開咗「減少動態效果」就冇跳躍動畫。
+- 書色跟等級，喺 `data.js` 嘅 `LEVEL_COLORS` 改，成績表、全班一覽同走廊會一齊變。冇等級嘅書係素色。
 
 ## 貓貓走廊操作
 
@@ -79,7 +87,7 @@ rsync -a --copy-links /workspace/dse-personal-library/web/ /tmp/dse-library-dist
 
 ## 已知限制／stub
 
-- 無貓咪跟隨／訪客留言／展覽館等 hyeok 原站互動（刻意精簡）。
+- 走廊無貓咪跟隨／訪客留言／展覽館等 hyeok 原站互動（刻意精簡）。
 - 無登入帳密；學號閘口係前端篩選，唔係保安。
 - 姓名欄而家空白（來源 `errors.xlsx` 刻意唔印名）。
 - 走廊入面，某年無人有錯題時該層顯示「空」。

@@ -49,16 +49,17 @@ export const YEAR_GRADES = {
   '2026': '4',
 };
 
+/** One colour per grade, cool to warm, used on books, charts and the corridor alike. */
 export const LEVEL_COLORS = {
-  '5**': '#d4af37', // gold
-  '5*': '#c5ccd6',  // silver
-  '5': '#cd7f32',   // bronze
-  '4': '#6fa8c9',   // soft sky teal
-  '3': '#9b7bb8',   // soft violet
-  '2': '#c4785a',   // warm clay
-  '1': '#6b6e76',   // slate
+  '5**': '#ffc93c', // gold
+  '5*': '#ff9a5a',  // orange
+  '5': '#a8cf52',   // lime
+  '4': '#48bdb0',   // teal
+  '3': '#6ea9e6',   // blue
+  '2': '#b898dc',   // violet
+  '1': '#a3abb3',   // grey
 };
-export const LEVEL_FALLBACK = '#c9b8a0'; // warm stone / unknown
+export const LEVEL_FALLBACK = '#d6c4a0'; // undyed cloth: no grade recorded
 export const LEVEL_LABELS = {
   '5**': '5**',
   '5*': '5*',

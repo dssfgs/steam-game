@@ -28,7 +28,7 @@ body:has(.gate) { background: radial-gradient(circle at 20% 45%, var(--glow), va
 .gate h1 { font-size: clamp(38px, 5vw, 64px); text-wrap: balance; }
 .gate p { margin-top: 14px; font-size: 18px; max-width: 18em; }
 .gate-cat { margin-top: 36px; }
-.gate-cat .cat { width: 170px; height: 184px; }
+.gate-cat .perch { width: 170px; height: 184px; margin-left: 34px; }
 .furs { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 18px; max-width: 220px; }
 .furs button { width: 40px; height: 40px; padding: 0; display: grid; place-items: center; }
 .furs button::before { content: ''; width: 24px; height: 24px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 2px #fff6; }
@@ -55,7 +55,7 @@ body:has(.gate) { background: radial-gradient(circle at 20% 45%, var(--glow), va
 .drawer:active { transform: translateY(2px) scale(1.02); }
 
 /* ---------- top bar ---------- */
-.library { min-height: 100dvh; background: radial-gradient(ellipse at 50% 180px, var(--glow), var(--wall) 55%, var(--wall-deep)) no-repeat var(--wall-deep); }
+.library { overflow-x: clip; min-height: 100dvh; background: radial-gradient(ellipse at 50% 180px, var(--glow), var(--wall) 55%, var(--wall-deep)) no-repeat var(--wall-deep); }
 .bar { display: flex; align-items: center; gap: 24px; max-width: 1240px; margin: auto; padding: 16px 24px; color: var(--paper); font-weight: 700; }
 .brand { font-weight: 900; font-size: 20px; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; }
@@ -78,9 +78,13 @@ main { max-width: 1240px; margin: auto; padding: 0 24px 64px; }
 }
 .resume span { font-weight: 700; }
 .resume:hover { background: #ffd770; }
-.pet { flex: none; width: 128px; height: 138px; padding: 0; margin-bottom: -7px; position: relative; z-index: 1; }
-.purr .cat { animation: purr .5s ease-out; transform-origin: 50% 100%; }
-@keyframes purr { 30% { transform: scale(1.1, .88); } 60% { transform: scale(.95, 1.08) translateY(-8px); } }
+.perch { display: block; flex: none; width: 128px; height: 138px; margin-bottom: -7px; }
+.cat-3d .perch .cat { visibility: hidden; }
+.stage { position: relative; }
+.pet { position: absolute; left: 0; top: 0; z-index: 2; padding: 0; will-change: transform; }
+.pet canvas { position: absolute; left: 50%; bottom: 0; transform: translate(-50%, 20%); pointer-events: none; }
+body:not(.cat-3d) .tip { display: none; }
+@media (hover: none) { .keys { display: none; } }
 
 .shelf {
   --row: 262px; --lip: 34px;
@@ -95,20 +99,29 @@ main { max-width: 1240px; margin: auto; padding: 0 24px 64px; }
 .slot:focus-visible { outline-offset: -4px; }
 .book {
   align-self: end; position: relative; width: 132px; height: 184px; margin-bottom: 3px;
-  background: linear-gradient(90deg, #0003 0 3px, #fff3 4px 6px, #0000 9px 12px, #0002 13px 14px, #0000 16px), var(--cloth);
-  border-radius: 3px 7px 7px 3px;
-  box-shadow: inset 0 0 0 1px #0002, 4px 0 0 -1px #f4ead2, 6px 0 0 -2px #cdbf9f, 9px 6px 12px #0d281d99;
+  background: repeating-linear-gradient(#0000 0 15px, #d9ccb0 15px 16px) 16px 14px / calc(100% - 28px) calc(100% - 28px) no-repeat, var(--paper);
+  border-radius: 3px 7px 7px 3px; transform-style: preserve-3d;
+  box-shadow: 4px 0 0 -1px #f4ead2, 6px 0 0 -2px #cdbf9f, 9px 6px 12px #0d281d99;
   transform-origin: 0 100%; transition: transform .22s ease-out;
 }
+.cover {
+  position: absolute; inset: 0; border-radius: inherit; transform-origin: 0 50%; transform-style: preserve-3d;
+  background: linear-gradient(90deg, #0003 0 3px, #fff3 4px 6px, #0000 9px 12px, #0002 13px 14px, #0000 16px), var(--cloth);
+  box-shadow: inset 0 0 0 1px #0002; transition: transform .38s ease-in-out;
+}
+.cover > * { backface-visibility: hidden; }
 .slot:hover .book, .slot:focus-visible .book { transform: translateY(-10px) rotateY(-16deg); }
 .slot:active .book { transform: translateY(-3px); }
-.figure { position: absolute; left: 24px; bottom: 12px; width: 92px; height: 88px; fill: none; stroke: #fff; stroke-width: 2.5; stroke-linejoin: round; opacity: .5; }
+.opening { position: relative; z-index: 1; }
+.slot.opening .book { transform: translateY(-16px) scale(1.14); }
+.opening .cover { transform: rotateY(-128deg); }
+.figure { position: absolute; left: 24px; bottom: 12px; width: 92px; height: 88px; fill: none; stroke: var(--ink); stroke-width: 2.5; stroke-linejoin: round; opacity: .32; }
 .plate { position: absolute; left: 22px; right: 10px; top: 14px; padding: 5px 0 6px; background: var(--paper); border-radius: 3px; text-align: center; line-height: 1.1; }
 .plate small { display: block; font-size: 13px; font-weight: 700; color: var(--soft); }
 .plate strong { font-size: 32px; font-weight: 900; }
 .ribbon {
   position: absolute; right: 12px; bottom: -5px; min-width: 34px; padding: 8px 5px 14px; text-align: center; line-height: 1;
-  background: var(--level); color: var(--ink); font-weight: 900; font-size: 16px;
+  background: var(--ink); color: var(--paper); font-weight: 900; font-size: 16px;
   clip-path: polygon(0 0, 100% 0, 100% 100%, 50% calc(100% - 8px), 0 100%);
 }
 .lip { position: relative; z-index: 1; display: flex; align-items: center; gap: 8px; color: var(--oak-ink); font-weight: 700; font-size: 14px; white-space: nowrap; }
@@ -220,7 +233,7 @@ a.cell:hover { box-shadow: 0 0 0 3px var(--ink); }
   .gate-intro { display: grid; grid-template-columns: 1fr auto; column-gap: 12px; }
   .gate-intro p { font-size: 16px; margin-top: 8px; grid-column: 1; }
   .gate-cat { margin: 0; grid-column: 2; grid-row: 1 / 3; align-self: end; }
-  .gate-cat .cat { width: 88px; height: 95px; margin-bottom: -18px; }
+  .gate-cat .perch { width: 88px; height: 95px; margin: 0 0 -18px; }
   .gate-cat .furs { display: none; }
   .cabinet { grid-template-columns: repeat(4, 1fr); gap: 8px; padding: 14px; }
   .drawer { gap: 8px; }
@@ -240,7 +253,7 @@ a.cell:hover { box-shadow: 0 0 0 3px var(--ink); }
   main { padding: 0 0 40px; }
   .hello { padding: 12px 8px 0 16px; }
   .hello > div { padding-bottom: 22px; }
-  .pet { width: 92px; height: 99px; }
+  .perch { width: 92px; height: 99px; }
   .shelf { --row: 206px; grid-template-columns: repeat(3, 1fr); border-radius: 0; }
   .book { width: 100px; height: 140px; }
   .plate { left: 17px; right: 7px; top: 10px; padding: 3px 0 4px; }

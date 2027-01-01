@@ -1,5 +1,5 @@
 import {
-  GRADE_RANK,
+  GRADE_RANK, LEVEL_COLORS, colorForGrade,
   compareYearKeys, yearDisplayName, yearShortName, collectAllYears,
   setGradeTable, getGradeTable, gradeOf, gradeForYear, studentRow, yearDetailOf, yearResults,
 } from './data.js';
@@ -12,7 +12,6 @@ const app = $('app');
 const sheet = $('sheet');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
 
-const CLOTH = ['#c8553d', '#2f6f9f', '#d99a2b', '#7a4e8c', '#3c8d7d', '#b8446b', '#4a5fa8', '#8a6b3f'];
 const FIGURES = [
   '<path d="M10 12q40 90 80 0M4 74h92M50 4v88"/>',
   '<circle cx="50" cy="48" r="32"/><path d="M4 80 82 2M50 48l17-29"/>',
@@ -23,30 +22,29 @@ const FIGURES = [
   '<circle cx="38" cy="48" r="28"/><circle cx="62" cy="48" r="28"/>',
 ];
 
-/* One ramp from light to deep green, with gold kept for the star grades. */
-const LEVELS = [['5**', '#ffb62e'], ['5*', '#ffd778'], ['5', '#5fb888'], ['4', '#8ccb97'], ['3', '#b4dca9'], ['2', '#d2e8c2'], ['1', '#e6eed9']];
-const LEVEL_COLOR = Object.fromEntries(LEVELS);
+const LEVELS = Object.keys(GRADE_RANK).sort((a, b) => GRADE_RANK[a] - GRADE_RANK[b]);
 
 let items = [];
 let years = [];
 let students = [];
 
 const itemFor = (sid, year) => items.find((i) => i.student_id === sid && i.year === year);
-const levelChip = (g) => (g ? `<b class="level" style="--level:${LEVEL_COLOR[g]}">${g}</b>` : '<span class="none">未有</span>');
+const levelChip = (g) => (g ? `<b class="level" style="--level:${LEVEL_COLORS[g]}">${g}</b>` : '<span class="none">未有</span>');
 /** "4 (110/176)" → "110/176"; "4 [卷二估算] PII60%" → "[卷二估算] PII60%" */
 const marksOf = (detail) => (detail ? detail.replace(/^\S+\s*/, '').replace(/^\((.*)\)$/, '$1') : '');
-const catSvg = (cls = '') => `<svg class="cat ${cls}" aria-hidden="true"><use href="#cat"/></svg>`;
+/* The drawn cat holds the 3D cat's place until it loads, and stays if the device has no WebGL. */
+const perch = '<span class="perch"><svg class="cat" aria-hidden="true"><use href="#cat"/></svg></span>';
 
 /* ---------- entrance: a drawer for every student ---------- */
 function renderGate() {
   const fur = loadFur();
   app.className = 'gate';
   app.innerHTML = `
-    <div class="gate-intro">
+    <div class="gate-intro stage">
       <h1>6A 錯題書架</h1>
       <p>拉開你學號嗰個櫃桶，攞返你嘅錯題簿。</p>
       <div class="gate-cat">
-        ${catSvg()}
+        ${perch}
         <div class="furs" role="group" aria-label="揀貓毛色">
           ${FUR_OPTIONS.map((o) => `<button type="button" data-fur="${o.hex}" style="--c:${o.hex}" aria-label="${o.label}" aria-pressed="${o.hex === fur}"></button>`).join('')}
         </div>
@@ -80,12 +78,12 @@ function bookHtml(item) {
   const { done, total } = loadProgress(item.student_id, item.year);
   const status = done.length ? `做咗 ${done.length}/${total}` : `${item.pages} 頁`;
   return `
-    <a class="slot" href="#/${item.student_id}/${item.year}" aria-label="${yearDisplayName(item.year)} 錯題簿，${status}${grade ? `，等級 ${grade}` : ''}">
-      <span class="book" data-book="${item.year}" style="--cloth:${CLOTH[i % CLOTH.length]}">
+    <a class="slot" data-year="${item.year}" href="#/${item.student_id}/${item.year}" aria-label="${yearDisplayName(item.year)} 錯題簿，${status}${grade ? `，等級 ${grade}` : ''}">
+      <span class="book" style="--cloth:${colorForGrade(grade)}"><span class="cover">
         <svg class="figure" viewBox="0 0 100 96" aria-hidden="true">${FIGURES[i % FIGURES.length]}</svg>
         <span class="plate"><small>${item.year.endsWith('S') ? '一試' : 'DSE'}</small><strong>${yearShortName(item.year)}</strong></span>
-        ${grade ? `<span class="ribbon" style="--level:${LEVEL_COLOR[grade]}">${grade}</span>` : ''}
-      </span>
+        ${grade ? `<span class="ribbon">${grade}</span>` : ''}
+      </span></span>
       <span class="lip">${status}${done.length ? `<i style="--done:${done.length / total}"></i>` : ''}</span>
     </a>`;
 }
@@ -99,15 +97,14 @@ function renderShelf(sid) {
   app.className = 'library';
   app.innerHTML = `
     ${topBar(sid, 'shelf')}
-    <main>
+    <main class="stage">
       <section class="hello">
         <div>
           <h1>${sid} 號嘅書架</h1>
-          ${last
-            ? `<a class="resume" href="#/${sid}/${last.item.year}">繼續 ${yearDisplayName(last.item.year)}<span>第 ${last.page} 頁</span></a>`
-            : `<p>${mine.length} 本錯題簿，揀一本開始重做。</p>`}
+          <p>揀一本開始重做。<span class="tip">隻貓會跳過去幫你打開，<span class="keys">方向鍵都可以帶佢行，</span>撳佢可以摸下。</span></p>
+          ${last ? `<a class="resume" href="#/${sid}/${last.item.year}">繼續 ${yearDisplayName(last.item.year)}<span>第 ${last.page} 頁</span></a>` : ''}
         </div>
-        <button type="button" class="pet" aria-label="摸摸貓">${catSvg()}</button>
+        ${perch}
       </section>
       <section class="shelf" aria-label="錯題簿">${mine.map(bookHtml).join('')}</section>
     </main>`;
@@ -125,10 +122,10 @@ function trendChart(sid, shown) {
     .join('');
   return `
     <svg class="trend" viewBox="0 0 ${W} ${H}" role="img" aria-label="每年等級同班中位比較，詳細數字見下表">
-      ${LEVELS.map(([g]) => `<path class="rule" d="M${L} ${y(g)}H${W - R}"/><text class="axis" x="${L - 12}" y="${y(g) + 5}" text-anchor="end">${g}</text>`).join('')}
+      ${LEVELS.map((g) => `<path class="rule" d="M${L} ${y(g)}H${W - R}"/><text class="axis" x="${L - 12}" y="${y(g) + 5}" text-anchor="end">${g}</text>`).join('')}
       <path class="median" d="${line(gradeForYear)}"/>
       <path class="mine" d="${line((yr) => gradeOf(sid, yr))}"/>
-      ${shown.map((yr, i) => `<circle class="dot" cx="${x(i)}" cy="${y(gradeOf(sid, yr))}" r="8" style="--level:${LEVEL_COLOR[gradeOf(sid, yr)]}"/>
+      ${shown.map((yr, i) => `<circle class="dot" cx="${x(i)}" cy="${y(gradeOf(sid, yr))}" r="8" style="--level:${LEVEL_COLORS[gradeOf(sid, yr)]}"/>
         <text class="axis" x="${x(i)}" y="${H - 8}" text-anchor="middle">${yr}</text>`).join('')}
     </svg>
     <p class="legend"><span class="k-mine">你</span><span class="k-median">班中位</span></p>`;
@@ -171,8 +168,8 @@ function openYear(year, sid) {
   sheet.innerHTML = `<div>
     <form method="dialog"><h2>${yearDisplayName(year)} 全班成績</h2><button class="close" aria-label="關閉">✕</button></form>
     <p>${n} 人有紀錄，班中位 ${levelChip(gradeForYear(year))}</p>
-    <ol class="spread" aria-label="等級分佈">${[...LEVELS].reverse().map(([g, color]) => `
-      <li style="--level:${color};--h:${(counts[g] || 0) / top}"><span>${counts[g] || 0}</span><i></i><b>${g}</b></li>`).join('')}</ol>
+    <ol class="spread" aria-label="等級分佈">${LEVELS.map((g) => `
+      <li style="--level:${LEVEL_COLORS[g]};--h:${(counts[g] || 0) / top}"><span>${counts[g] || 0}</span><i></i><b>${g}</b></li>`).join('')}</ol>
     <ol class="roster">${roster.map((r) => `
       <li ${r.id === sid ? 'class="me"' : ''}><span>${r.id}</span><span>${esc(r.name)}</span><span>${esc(marksOf(r.detail))}</span>${levelChip(r.grade)}</li>`).join('')}</ol>
   </div>`;
@@ -196,7 +193,7 @@ function renderTeacher() {
             ${years.map((y) => {
               const g = gradeOf(s, y);
               const label = g || '開';
-              const style = g ? `class="cell" style="--level:${LEVEL_COLOR[g]}"` : 'class="cell plain"';
+              const style = g ? `class="cell" style="--level:${LEVEL_COLORS[g]}"` : 'class="cell plain"';
               return `<td>${itemFor(s, y)
                 ? `<a ${style} href="#/teacher/${s}/${y}" aria-label="學號 ${s}，${yearDisplayName(y)}${g ? `，等級 ${g}` : ''}">${label}</a>`
                 : `<span ${g ? style : 'class="cell blank"'}>${g || ''}</span>`}</td>`;
@@ -206,6 +203,54 @@ function renderTeacher() {
       </div>
     </main>`;
 }
+
+/* ---------- the cat fetches books ---------- */
+let cat = null;
+let fetching = null;
+let hovered = null;
+let hoverTimer = 0;
+
+function placeCat() {
+  const stage = app.querySelector('.perch')?.closest('.stage');
+  if (cat && stage) cat.mount(stage);
+}
+
+async function fetchBook(slot) {
+  const hurry = fetching === slot;
+  fetching = slot;
+  if (!hurry) {
+    slot.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+    await cat?.goTo(slot);
+    await cat?.cheer();
+    if (fetching !== slot) return;
+    slot.classList.add('opening');
+    await Promise.all(slot.getAnimations({ subtree: true }).map((a) => a.finished.catch(() => {})));
+    if (fetching !== slot) return;
+  }
+  location.hash = slot.hash;
+}
+
+// The cat follows the mouse. pointermove, not pointerover: a page drawn under a resting mouse shouldn't call it.
+document.addEventListener('pointermove', (e) => {
+  const slot = e.target.closest('.slot');
+  if (e.pointerType !== 'mouse' || slot === hovered) return;
+  hovered = slot;
+  clearTimeout(hoverTimer);
+  if (slot) hoverTimer = setTimeout(() => { if (!fetching && slot.isConnected) cat?.goTo(slot); }, 160);
+});
+
+document.addEventListener('keydown', (e) => {
+  const slots = [...app.querySelectorAll('.slot')];
+  if (!slots.length || app.inert) return;
+  const columns = slots.filter((s) => s.offsetTop === slots[0].offsetTop).length;
+  const by = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -columns, ArrowDown: columns }[e.key];
+  const now = slots.indexOf(document.activeElement);
+  const next = by && (now < 0 ? slots[0] : slots[now + by]);
+  if (!next) return;
+  e.preventDefault();
+  next.focus();
+  cat?.goTo(next);
+});
 
 /* ---------- routes: #/07, #/07/marks, #/07/2024, #/teacher, #/teacher/07/2024 ---------- */
 let page = null;
@@ -228,29 +273,34 @@ function route() {
     else renderShelf(sid);
   };
   if (next !== page) scrollTo(0, 0);
-  // Redrawn on every route so progress on the covers is current after reading; scroll is kept.
-  draw();
+  // Redrawn when a book closes, so progress on the covers is current; scroll is kept.
+  if (next !== page || !item) {
+    draw();
+    placeCat();
+  }
   page = next;
+  fetching = null;
   // Closing a book puts keyboard focus back on it.
-  if (openBook && !item) app.querySelector(`[href="${openBook}"]`)?.focus({ preventScroll: true });
+  if (openBook && !item) app.querySelector(`.slot[href="${openBook}"], .grid [href="${openBook}"]`)?.focus({ preventScroll: true });
   openBook = item ? location.hash : null;
-    if (item) openReader(item, { home, track: !teacher });
+  if (item) openReader(item, { home, track: !teacher });
 }
 
 document.addEventListener('click', (e) => {
   const fur = e.target.closest('[data-fur]');
   if (fur) {
     saveFur(fur.dataset.fur);
+    cat?.setFur(fur.dataset.fur);
     document.documentElement.style.setProperty('--fur', fur.dataset.fur);
     for (const b of document.querySelectorAll('[data-fur]')) b.setAttribute('aria-pressed', b === fur);
   }
-  const year = e.target.closest('[data-year]');
-  if (year) openYear(year.dataset.year, year.dataset.sid);
-  const pet = e.target.closest('.pet');
-  if (pet) {
-    pet.classList.remove('purr');
-    requestAnimationFrame(() => pet.classList.add('purr'));
+  const book = e.target.closest('.slot, .resume');
+  if (book && !e.metaKey && !e.ctrlKey && !e.shiftKey) {
+    e.preventDefault();
+    fetchBook(app.querySelector(`.slot[href="${book.hash}"]`));
   }
+  const year = e.target.closest('button[data-year]');
+  if (year) openYear(year.dataset.year, year.dataset.sid);
   if (e.target === sheet) sheet.close();
 });
 
@@ -278,5 +328,21 @@ async function boot() {
   }
   addEventListener('hashchange', route);
   route();
+  // Loaded last: the shelf works without it, including on devices with no WebGL.
+  try {
+    const { createShelfCat } = await import('./shelf-cat.js');
+    cat = createShelfCat(loadFur());
+  } catch (err) {
+    console.warn('3D cat unavailable', err);
+    return;
+  }
+  document.body.classList.add('cat-3d');
+  placeCat();
+  let width = innerWidth;
+  addEventListener('resize', () => {
+    if (innerWidth === width) return;
+    width = innerWidth;
+    placeCat();
+  });
 }
 boot();
