@@ -1,7 +1,7 @@
 import * as THREE from 'three';
 import {
   QS, STILL, MOBILE, renderer, scene, camera, buildWorld, resize, updateWorld, dressFloor,
-  SHELF_FRONT, rowY, X0, X1, Z0, Z1, floorMesh, board, yearBayZ, syncYearBayZ,
+  SHELF_FRONT, X0, X1, Z0, Z1, floorMesh, board, yearBayZ, syncYearBayZ,
   paintSummaryBoard, scrollSummaryBoard, setSummaryBoardLabels,
 } from './world.js';
 import { YEAR_FLOORS, FLOOR, placeWallBooks, setBookColorMode, rebuildYearFloors } from './books.js';
@@ -26,7 +26,7 @@ const HALL_X = 0.15;
 const STAIRS = V3(0.1, 0, Z0 + 1.2);
 const BOUNDS = { x0: X0 + 0.55, x1: X1 - 1.35, z0: Z0 + 1.4, z1: Z1 - 1.2 };
 const shelfStop = (year = currentYear) => V3(X1 - 1.25, 0, yearBayZ(year) + 0.05);
-const catSeat = (year = currentYear) => V3(SHELF_FRONT + 0.24, rowY(3) + 0.003, yearBayZ(year) - 0.3);
+const catSeat = (year = currentYear) => V3(SHELF_FRONT - 0.45, 0, yearBayZ(year) + 0.5); // on the floor beside the book
 
 let catalog = { meta: {}, items: [] };
 let mode = 'teacher';
@@ -132,12 +132,12 @@ function followPose(p = cat?.pos || ENTRANCE, yaw = cat?.yaw ?? 0.1) {
   const right = V3(-fwd.z, 0, fwd.x);
   if (view === 'third') {
     camPos.copy(p).addScaledVector(fwd, -1.85).addScaledVector(right, 0.12); camPos.y = 0.82;
-    camLook.copy(p).addScaledVector(fwd, 5); camLook.y = 0.26;
+    camLook.copy(p).addScaledVector(fwd, 5); camLook.y = -0.4;
   } else {
     // 2.55m stays in the hall when facing a wall from mid-corridor;
     // pullCamInside shortens further when you are already close to a wall.
     camPos.copy(p).addScaledVector(fwd, -2.55).addScaledVector(right, 0.18); camPos.y = 1.42;
-    camLook.copy(p).addScaledVector(fwd, 5); camLook.y = 0.95;
+    camLook.copy(p).addScaledVector(fwd, 5); camLook.y = -0.1;
   }
   pullCamInside(camPos, p);
 }
@@ -166,6 +166,13 @@ function shelfPose() {
   const z = yearBayZ(currentYear);
   const mine = bookMeshes.find((m) => String(m.userData?.item?.year) === String(currentYear));
   if (mine) cy = THREE.MathUtils.clamp(mine.position.y, yMin + 0.25, yMax - 0.25);
+  if (!portrait) {
+    // From the cat on the floor up to the top of the book
+    const top = mine ? mine.position.y + 0.65 : yMax;
+    const floor = -0.45;
+    cy = (top + floor) / 2;
+    dist = (top - floor) / (2 * vt);
+  }
   camPos.set(SHELF_FRONT - dist, cy + 0.05, z);
   camLook.set(SHELF_FRONT, cy, z);
 }
@@ -420,21 +427,17 @@ async function travel(dest) {
       // Phone: stay on the floor for tap-to-walk.
       freeNav = true;
       cat.sitTarget = 0;
-      cat.lookTarget = 0;
       cat.set({ pos: shelfStop(), yaw: -Math.PI / 2, sit: 0, look: 0 });
       setState('roam');
       snapNext = true;
     } else {
       freeNav = false;
       setState('shelf');
-      await cat.hop(catSeat(), 580);
-      cat.face(Math.PI / 2);
-      cat.sitTarget = 1;
-      cat.lookTarget = 0;
+      await sitByBook();
     }
   } else {
     cat.face(0.1);
-    cat.lookTarget = 1;
+    cat.look = 1;
     setState('intro');
     toast('#86afd8', '大堂', '跟着貓咪 · 或自由行');
   }
@@ -602,7 +605,19 @@ function openDesk(item) {
 function closeDesk() {
   $('desk').classList.remove('show');
   selected = null;
-  if (state === 'book') setState('shelf');
+  if (state !== 'book') return;
+  setState('shelf');
+  if (busy || freeNav || MOBILE) return;
+  // The view has cut to this book: the cat comes strolling in from the side.
+  if (cat.pos.distanceTo(catSeat()) > 1) cat.set({ pos: catSeat().add(V3(-0.2, 0, 2.2)), yaw: 0, sit: 0 });
+  sitByBook();
+}
+async function sitByBook() {
+  cat.look = 0;
+  await cat.walk([cat.pos.clone(), cat.pos.clone().lerp(catSeat(), 0.5), catSeat()], 1.1);
+  if (state !== 'shelf' || freeNav) return;
+  cat.face(Math.PI / 2 + 0.4);
+  cat.sitTarget = 1;
 }
 let pdfRenderToken = 0;
 
@@ -1004,7 +1019,6 @@ function applyFreeMove(dt) {
   // Face actual velocity; avoid yaw snaps when nearly stopped (handled by STOP_EPS above)
   cat.yawTarget = Math.atan2(-moveVel.x, -moveVel.z);
   cat.moving = true;
-  cat.phase += (speed * dt) / 0.16;
   freeNav = true;
 }
 async function walkToPoint(pt) {
@@ -1022,7 +1036,7 @@ async function walkToPoint(pt) {
 let petting = null;
 function petBurst() {
   cat.pet(0.45);
-  cat.jiggle();
+  cat.meow();
   toast('#e0745a', '喵～', '摸摸頭');
 }
 
@@ -1280,7 +1294,7 @@ function bindUi() {
 const clock = new THREE.Clock();
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
   const t = STILL ? 2 : clock.getElapsedTime();
   applyFreeMove(dt);
   cat.update(STILL ? 0.016 : dt, t);
