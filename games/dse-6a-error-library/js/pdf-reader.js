@@ -59,3 +59,31 @@ export async function renderPdfPages(container, url, token, currentToken) {
     await page.render({ canvasContext: context, viewport, transform }).promise;
   }
 }
+
+export async function openPdf(url) {
+  const pdfjsLib = await loadPdfJs();
+  return pdfjsLib.getDocument(url).promise;
+}
+
+/** Worksheets print their source on each question page, e.g. "(DSE-2024 PII Q15)" or "(SCHOOL-…-P1-Q03)". */
+export async function questionOn(pdf, pageNumber) {
+  const { items } = await (await pdf.getPage(pageNumber)).getTextContent();
+  const source = items.map((i) => i.str).join('').match(/\([^()]*P(II|I|2|1)[\s-]*Q\s*(\d+)\s*\)/);
+  if (!source) return null;
+  const paper = source[1] === 'II' || source[1] === '2' ? 2 : 1;
+  const number = Number(source[2]);
+  return { id: `${paper}-${number}`, paper, number, page: pageNumber };
+}
+
+export async function drawPage(pdf, pageNumber, width) {
+  const page = await pdf.getPage(pageNumber);
+  const scale = (width / page.getViewport({ scale: 1 }).width) * Math.min(2, window.devicePixelRatio || 1);
+  const viewport = page.getViewport({ scale });
+  const canvas = document.createElement('canvas');
+  canvas.width = viewport.width;
+  canvas.height = viewport.height;
+  canvas.setAttribute('role', 'img');
+  canvas.setAttribute('aria-label', `第 ${pageNumber} 頁`);
+  await page.render({ canvasContext: canvas.getContext('2d'), viewport }).promise;
+  return canvas;
+}

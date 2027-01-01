@@ -1,66 +1,18 @@
 import * as THREE from 'three';
 import {
   QS, STILL, MOBILE, renderer, scene, camera, buildWorld, resize, updateWorld, dressFloor,
-  SHELF_FRONT, rowY, X0, X1, Z0, Z1, floorMesh, board, yearBayZ, syncYearBayZ,
+  SHELF_FRONT, X0, X1, Z0, Z1, floorMesh, board, yearBayZ, syncYearBayZ,
   paintSummaryBoard, scrollSummaryBoard, setSummaryBoardLabels,
-  compareYearKeys, yearDisplayName, yearBoardLabel, yearFloorTitle,
 } from './world.js';
+import { YEAR_FLOORS, FLOOR, placeWallBooks, setBookColorMode, rebuildYearFloors } from './books.js';
 import {
-  YEAR_FLOORS, FLOOR, placeWallBooks, pdfUrl, formatSize, bookId,
-  setGradeTable, getGradeTable, setBookColorMode, colorForYear, gradeForYear, LEVEL_LABELS, LEVEL_FALLBACK,
-  LEVEL_COLORS, gradeOf, yearDetailOf, studentRow, yearResults,
-  collectAllYears, rebuildYearFloors,
-} from './books.js';
-import { createCat, DEFAULT_FUR } from './cat.js';
-import { framedInSandbox, renderPdfPages } from './pdf-reader.js?v=pdfhub26';
-
-const FUR_KEY = 'dse6a-cat-fur';
-const FUR_OPTIONS = [
-  { id: 'black', hex: '#1e1a21', label: '墨黑' },
-  { id: 'cream', hex: '#e8d4b0', label: '奶油' },
-  { id: 'orange', hex: '#d4834a', label: '橘貓' },
-  { id: 'gray', hex: '#8a858c', label: '灰貓' },
-  { id: 'white', hex: '#f2efe8', label: '白貓' },
-  { id: 'chocolate', hex: '#5c3a2e', label: '朱古力' },
-  { id: 'peach', hex: '#e8a882', label: '桃斑' },
-  { id: 'mint', hex: '#7a9e8e', label: '薄荷' },
-  { id: 'lavender', hex: '#9a8ab8', label: '淡紫' },
-  { id: 'navy', hex: '#2a3a5c', label: '深藍' },
-];
-function loadFur() {
-  const saved = localStorage.getItem(FUR_KEY);
-  if (saved && FUR_OPTIONS.some((o) => o.hex === saved)) return saved;
-  return DEFAULT_FUR;
-}
-function saveFur(hex) {
-  localStorage.setItem(FUR_KEY, hex);
-}
-function applyFur(hex) {
-  const h = hex || loadFur();
-  saveFur(h);
-  if (cat?.setFur) cat.setFur(h);
-  syncFurSwatches(h);
-}
-function syncFurSwatches(hex) {
-  const root = $('furSwatches');
-  if (!root) return;
-  root.querySelectorAll('button[data-fur]').forEach((btn) => {
-    btn.setAttribute('aria-checked', btn.dataset.fur === hex ? 'true' : 'false');
-  });
-}
-function buildFurSwatches() {
-  const root = $('furSwatches');
-  if (!root) return;
-  const cur = loadFur();
-  root.innerHTML = FUR_OPTIONS.map((o) => (
-    `<button type="button" role="radio" data-fur="${o.hex}" title="${o.label}" aria-label="${o.label}" aria-checked="${o.hex === cur ? 'true' : 'false'}" style="--fur:${o.hex}"></button>`
-  )).join('');
-  root.onclick = (e) => {
-    const btn = e.target.closest('[data-fur]');
-    if (!btn) return;
-    applyFur(btn.dataset.fur);
-  };
-}
+  compareYearKeys, yearDisplayName, yearBoardLabel, yearFloorTitle,
+  pdfUrl, bookId, setGradeTable, getGradeTable, colorForYear, gradeForYear, LEVEL_LABELS, LEVEL_FALLBACK,
+  LEVEL_COLORS, gradeOf, yearDetailOf, studentRow, yearResults, collectAllYears,
+} from './data.js';
+import { createCat } from './cat.js';
+import { loadFur } from './fur.js';
+import { framedInSandbox, renderPdfPages } from './pdf-reader.js';
 
 const $ = (id) => document.getElementById(id);
 const V3 = (...a) => new THREE.Vector3(...a);
@@ -74,13 +26,13 @@ const HALL_X = 0.15;
 const STAIRS = V3(0.1, 0, Z0 + 1.2);
 const BOUNDS = { x0: X0 + 0.55, x1: X1 - 1.35, z0: Z0 + 1.4, z1: Z1 - 1.2 };
 const shelfStop = (year = currentYear) => V3(X1 - 1.25, 0, yearBayZ(year) + 0.05);
-const catSeat = (year = currentYear) => V3(SHELF_FRONT + 0.24, rowY(3) + 0.003, yearBayZ(year) - 0.3);
+const catSeat = (year = currentYear) => V3(SHELF_FRONT - 0.45, 0, yearBayZ(year) + 0.5); // on the floor beside the book
 
 let catalog = { meta: {}, items: [] };
 let mode = 'teacher';
 let studentId = null;
 let currentYear = YEAR_FLOORS[0].key;
-let state = 'gate';
+let state = 'intro';
 let busy = false;
 let bookMeshes = [];
 let selected = null;
@@ -180,12 +132,12 @@ function followPose(p = cat?.pos || ENTRANCE, yaw = cat?.yaw ?? 0.1) {
   const right = V3(-fwd.z, 0, fwd.x);
   if (view === 'third') {
     camPos.copy(p).addScaledVector(fwd, -1.85).addScaledVector(right, 0.12); camPos.y = 0.82;
-    camLook.copy(p).addScaledVector(fwd, 5); camLook.y = 0.26;
+    camLook.copy(p).addScaledVector(fwd, 5); camLook.y = -0.4;
   } else {
     // 2.55m stays in the hall when facing a wall from mid-corridor;
     // pullCamInside shortens further when you are already close to a wall.
     camPos.copy(p).addScaledVector(fwd, -2.55).addScaledVector(right, 0.18); camPos.y = 1.42;
-    camLook.copy(p).addScaledVector(fwd, 5); camLook.y = 0.95;
+    camLook.copy(p).addScaledVector(fwd, 5); camLook.y = -0.1;
   }
   pullCamInside(camPos, p);
 }
@@ -214,6 +166,13 @@ function shelfPose() {
   const z = yearBayZ(currentYear);
   const mine = bookMeshes.find((m) => String(m.userData?.item?.year) === String(currentYear));
   if (mine) cy = THREE.MathUtils.clamp(mine.position.y, yMin + 0.25, yMax - 0.25);
+  if (!portrait) {
+    // From the cat on the floor up to the top of the book
+    const top = mine ? mine.position.y + 0.65 : yMax;
+    const floor = -0.45;
+    cy = (top + floor) / 2;
+    dist = (top - floor) / (2 * vt);
+  }
   camPos.set(SHELF_FRONT - dist, cy + 0.05, z);
   camLook.set(SHELF_FRONT, cy, z);
 }
@@ -225,7 +184,6 @@ function isFreeRoamCam() {
   return freeNav && (state === 'intro' || state === 'roam' || state === 'shelf' || state === 'book');
 }
 function targetPose() {
-  if (state === 'gate') { followPose(ENTRANCE, 0.1); return; }
   if (state === 'sign') { signPose(); return; }
   if (state === 'intro') { followPose(freeNav ? cat.pos : ENTRANCE, freeNav ? camYawSmooth : 0.1); return; }
   if (state === 'travel' && travelCam) { travelCam(); return; }
@@ -469,21 +427,17 @@ async function travel(dest) {
       // Phone: stay on the floor for tap-to-walk.
       freeNav = true;
       cat.sitTarget = 0;
-      cat.lookTarget = 0;
       cat.set({ pos: shelfStop(), yaw: -Math.PI / 2, sit: 0, look: 0 });
       setState('roam');
       snapNext = true;
     } else {
       freeNav = false;
       setState('shelf');
-      await cat.hop(catSeat(), 580);
-      cat.face(Math.PI / 2);
-      cat.sitTarget = 1;
-      cat.lookTarget = 0;
+      await sitByBook();
     }
   } else {
     cat.face(0.1);
-    cat.lookTarget = 1;
+    cat.look = 1;
     setState('intro');
     toast('#86afd8', '大堂', '跟着貓咪 · 或自由行');
   }
@@ -502,7 +456,7 @@ function goFloor(key) {
   return travel({ kind: 'shelf', floor: key });
 }
 function goLobby() {
-  if (state === 'intro' || state === 'gate' || state === 'walk') return;
+  if (state === 'intro' || state === 'walk') return;
   if (busy) return;
   travel({ kind: 'intro' });
 }
@@ -532,7 +486,7 @@ function openFloorSheet() {
     </header>
     <div class="modechip">
       <button type="button" data-act="relobby">返大堂</button>
-      <button type="button" data-act="relogin">切換身份</button>
+      <button type="button" data-act="relogin">返書架</button>
     </div>
     <div class="tower">${rows}<div class="plate"></div></div>`;
   el.classList.add('show');
@@ -651,7 +605,19 @@ function openDesk(item) {
 function closeDesk() {
   $('desk').classList.remove('show');
   selected = null;
-  if (state === 'book') setState('shelf');
+  if (state !== 'book') return;
+  setState('shelf');
+  if (busy || freeNav || MOBILE) return;
+  // The view has cut to this book: the cat comes strolling in from the side.
+  if (cat.pos.distanceTo(catSeat()) > 1) cat.set({ pos: catSeat().add(V3(-0.2, 0, 2.2)), yaw: 0, sit: 0 });
+  sitByBook();
+}
+async function sitByBook() {
+  cat.look = 0;
+  await cat.walk([cat.pos.clone(), cat.pos.clone().lerp(catSeat(), 0.5), catSeat()], 1.1);
+  if (state !== 'shelf' || freeNav) return;
+  cat.face(Math.PI / 2 + 0.4);
+  cat.sitTarget = 1;
 }
 let pdfRenderToken = 0;
 
@@ -816,7 +782,6 @@ function nearestOpenableBook() {
 function openNearestBookPdf() {
   if (busy) return false;
   if (!$('reader').hidden) return false;
-  if ($('gate') && !$('gate').hidden) return false;
   const item = nearestOpenableBook();
   if (!item) return false;
   currentYear = String(item.year);
@@ -1054,7 +1019,6 @@ function applyFreeMove(dt) {
   // Face actual velocity; avoid yaw snaps when nearly stopped (handled by STOP_EPS above)
   cat.yawTarget = Math.atan2(-moveVel.x, -moveVel.z);
   cat.moving = true;
-  cat.phase += (speed * dt) / 0.16;
   freeNav = true;
 }
 async function walkToPoint(pt) {
@@ -1072,55 +1036,34 @@ async function walkToPoint(pt) {
 let petting = null;
 function petBurst() {
   cat.pet(0.45);
-  cat.jiggle();
+  cat.meow();
   toast('#e0745a', '喵～', '摸摸頭');
 }
 
-/* ---------- gate ---------- */
+/* ---------- enter / leave ---------- */
 function beginPlay() {
-  $('gate').hidden = true;
   freeNav = false;
   keys.clear();
-  applyFur(loadFur());
   cat.set({ pos: ENTRANCE, yaw: 0.1, sit: 0, look: 1 });
   rebuildShelf();
   setState('intro');
   snapNext = true;
   toast(yearColor(currentYear), '歡迎', '左牆睇排名 · 右牆／排名後入錯題簿');
 }
-function enterAsStudent(raw) {
-  const sid = String(raw || '').trim().padStart(2, '0');
-  if (!/^\d{2}$/.test(sid) || +sid < 1 || +sid > 22) {
-    $('gateErr').textContent = '請輸入 01 至 22 嘅學號';
-    return;
-  }
-  const mine = itemsForStudentAllYears(sid);
-  $('gateErr').textContent = mine.length ? '' : `學號 ${sid} 暫時未有個人 PDF（仍可進入空架）`;
+function enterAsStudent(sid) {
   mode = 'student';
   studentId = sid;
   $('whoBtn').textContent = `學號 ${sid}`;
-  const years = [...new Set(mine.map((i) => i.year))].sort(compareYearKeys);
+  const years = [...new Set(itemsForStudentAllYears(sid).map((i) => i.year))].sort(compareYearKeys);
   currentYear = years.at(-1) || currentYear;
   beginPlay();
 }
 function enterAsTeacher() {
-  mode = 'teacher';
-  studentId = null;
-  $('gateErr').textContent = '';
   $('whoBtn').textContent = '教師';
   beginPlay();
 }
-function showGate() {
-  closePdfViewer();
-  closeDesk();
-  closeSheet();
-  freeNav = false;
-  keys.clear();
-  cat?.stop?.();
-  $('gate').hidden = false;
-  setState('gate');
-  cat?.set({ pos: ENTRANCE, yaw: 0.1, sit: 0, look: 1 });
-  snapNext = true;
+function backToShelf() {
+  location.href = `./#/${mode === 'student' ? studentId : 'teacher'}`;
 }
 
 /* ---------- events ---------- */
@@ -1242,17 +1185,10 @@ async function onPointerUp(e) {
 
 
 function bindUi() {
-  buildFurSwatches();
-  applyFur(loadFur());
-  $('enterStudent').onclick = () => enterAsStudent($('sidInput').value);
-  $('enterTeacher').onclick = () => enterAsTeacher();
-  $('sidInput').addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') enterAsStudent($('sidInput').value);
-  });
   $('floorBtn').onclick = () => { if (!busy) openFloorSheet(); };
   $('otherFloor').onclick = () => { if (!busy) openFloorSheet(); };
   $('lobbyBtn').onclick = () => goLobby();
-  $('whoBtn').onclick = () => showGate();
+  $('whoBtn').onclick = () => backToShelf();
   $('hint').onclick = () => startFollow();
   $('rClose').onclick = () => closePdfViewer();
   $('exploreBtn')?.addEventListener('click', async () => {
@@ -1274,7 +1210,7 @@ function bindUi() {
     if (y) { closeSheet(); selectYear(y, { openStats: true }); return; }
     const act = e.target.closest('[data-act]')?.dataset.act;
     if (act === 'relobby') { closeSheet(); goLobby(); return; }
-    if (act === 'relogin') { closeSheet(); showGate(); }
+    if (act === 'relogin') { closeSheet(); backToShelf(); }
   });
   $('desk').addEventListener('click', (e) => {
     if (e.target.id === 'deskClose' || e.target.id === 'deskBack') { closeDesk(); return; }
@@ -1358,7 +1294,7 @@ function bindUi() {
 const clock = new THREE.Clock();
 let last = performance.now();
 function loop(now) {
-  const dt = Math.min(0.05, (now - last) / 1000); last = now;
+  const dt = Math.min(0.1, (now - last) / 1000); last = now;
   const t = STILL ? 2 : clock.getElapsedTime();
   applyFreeMove(dt);
   cat.update(STILL ? 0.016 : dt, t);
@@ -1407,8 +1343,9 @@ async function boot() {
   if (!FLOOR[currentYear] && YEAR_FLOORS[0]) currentYear = YEAR_FLOORS[0].key;
   console.info('[library] years', allYears.join(', '));
   dressFloor(floorOf(currentYear).year, yearColor(currentYear), 0);
-  setState('gate');
-  snapNext = true;
+  const sid = QS.get('sid');
+  if (sid && itemsForStudentAllYears(sid).length) enterAsStudent(sid);
+  else enterAsTeacher();
   updateCamera(1);
   $('loading').classList.add('hide');
   requestAnimationFrame((n) => { last = n; loop(n); });
