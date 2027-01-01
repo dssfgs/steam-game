@@ -1,151 +1,12 @@
 import * as THREE from 'three';
 import {
   SHELF_FRONT, rowY, rgeo, yearBayZ, FEAT_Z,
-  isYearKey, compareYearKeys, yearShortName, yearDisplayName, yearFloorTitle,
 } from './world.js';
+import {
+  isYearKey, compareYearKeys, yearShortName, yearDisplayName, yearFloorTitle,
+  LEVEL_LABELS, colorForGrade, colorForYear, gradeForYear, gradeOf, BASE_YEAR_ORDER, bookId,
+} from './data.js';
 export const RIGHT_SHELF_Z = FEAT_Z;
-
-/** Class-median representative grade per exam year (same year → same colour for all). */
-export const YEAR_GRADES = {
-  '2012': '3',
-  '2013': '4',
-  '2014': '5',
-  '2018': null, // not enough data
-  '2022': '4',
-  '2023': '4',
-  '2024': '4',
-  '2025': '4',
-  '2026': '4',
-};
-
-export const LEVEL_COLORS = {
-  '5**': '#d4af37', // gold
-  '5*': '#c5ccd6',  // silver
-  '5': '#cd7f32',   // bronze
-  '4': '#6fa8c9',   // soft sky teal
-  '3': '#9b7bb8',   // soft violet
-  '2': '#c4785a',   // warm clay
-  '1': '#6b6e76',   // slate
-};
-export const LEVEL_FALLBACK = '#c9b8a0'; // warm stone / unknown
-export const LEVEL_LABELS = {
-  '5**': '5**',
-  '5*': '5*',
-  '5': '5',
-  '4': '4',
-  '3': '3',
-  '2': '2',
-  '1': '1',
-};
-
-export function colorForGrade(grade) {
-  if (grade == null || grade === '' || grade === 'unknown') return LEVEL_FALLBACK;
-  return LEVEL_COLORS[String(grade)] || LEVEL_FALLBACK;
-}
-
-export function gradeForYear(year) {
-  const key = String(year);
-  if (!(key in YEAR_GRADES)) return null;
-  return YEAR_GRADES[key];
-}
-
-export function colorForYear(year) {
-  const g = gradeForYear(year);
-  if (g === null && String(year) in YEAR_GRADES) return LEVEL_FALLBACK; // explicitly unknown
-  if (g == null) return LEVEL_FALLBACK;
-  return colorForGrade(g);
-}
-
-/** Optional per-student table (shipped for future use; wall colour uses year medians). */
-let gradeTable = null;
-export function setGradeTable(data) {
-  gradeTable = data && typeof data === 'object' ? data : null;
-}
-export function getGradeTable() {
-  return gradeTable;
-}
-export function gradeOf(studentId, year) {
-  if (!gradeTable) return null;
-  const sid = String(studentId).padStart(2, '0');
-  const row = gradeTable[sid];
-  if (!row?.years) return null;
-  const g = row.years[String(year)];
-  return g == null ? null : String(g);
-}
-
-export const GRADE_RANK = { '5**': 7, '5*': 6, '5': 5, '4': 4, '3': 3, '2': 2, '1': 1 };
-
-export function studentRow(studentId) {
-  if (!gradeTable) return null;
-  const sid = String(studentId).padStart(2, '0');
-  return gradeTable[sid] || null;
-}
-
-export function yearDetailOf(studentId, year) {
-  const row = studentRow(studentId);
-  if (!row) return null;
-  const y = String(year);
-  return row.yearDetails?.[y] || null;
-}
-
-/** Comparable 0–1 score from a yearDetails string, or null if unknown.
- *  Prefers combined marks like (168/179); falls back to PII% / PI% estimates.
- */
-export function detailScore(detail) {
-  if (detail == null || detail === '') return null;
-  const s = String(detail);
-  const frac = s.match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
-  if (frac) {
-    const den = Number(frac[2]);
-    if (den > 0) return Number(frac[1]) / den;
-  }
-  const pii = s.match(/PII\s*(\d+(?:\.\d+)?)%/i);
-  if (pii) return Number(pii[1]) / 100;
-  const pi = s.match(/PI\s*(\d+(?:\.\d+)?)%/i);
-  if (pi) return Number(pi[1]) / 100;
-  return null;
-}
-
-/** Class roster + median + counts for one exam year.
- *  Order: higher grade first, then higher marks within the same grade
- *  (so a 5** with 177 ranks above a 5** with 168). ID is only a last tie-break.
- */
-export function yearResults(year) {
-  const y = String(year);
-  const median = gradeForYear(y);
-  const roster = [];
-  const counts = {};
-  if (gradeTable) {
-    for (const [sid, row] of Object.entries(gradeTable)) {
-      const g = row?.years?.[y];
-      if (g == null || g === '') continue;
-      const grade = String(g);
-      counts[grade] = (counts[grade] || 0) + 1;
-      const id = String(sid).padStart(2, '0');
-      const detail = row.yearDetails?.[y] || null;
-      roster.push({
-        id,
-        name: row.name || `#${id}`,
-        grade,
-        detail,
-        score: detailScore(detail),
-        pred: row.pred || null,
-        mean: row.mean ?? null,
-      });
-    }
-  }
-  roster.sort((a, b) => {
-    const ra = GRADE_RANK[a.grade] || 0;
-    const rb = GRADE_RANK[b.grade] || 0;
-    if (rb !== ra) return rb - ra;
-    const sa = a.score, sb = b.score;
-    if (sa != null && sb != null && sa !== sb) return sb - sa;
-    if (sa != null && sb == null) return -1;
-    if (sa == null && sb != null) return 1;
-    return a.id.localeCompare(b.id);
-  });
-  return { year: y, median, roster, counts, n: roster.length };
-}
 
 /** 'student' = colour books by that item's student year-grade; 'median' = class median. */
 let bookColorMode = 'student';
@@ -170,8 +31,6 @@ function yearAccent(year) {
   return colorForYear(year);
 }
 
-const BASE_YEAR_ORDER = ['2012', '2013', '2014', '2015', '2018', '2019', '2020', '2021', '2022', '2023', '2024', '2025', '2026', '2026S'];
-
 function floorEntry(year) {
   const y = String(year);
   const title = yearFloorTitle(y);
@@ -182,23 +41,6 @@ function floorEntry(year) {
 /** Mutable floor list — rebuilt after catalog/grades load so every dataset year appears. */
 export let YEAR_FLOORS = BASE_YEAR_ORDER.map(floorEntry);
 export let FLOOR = Object.fromEntries(YEAR_FLOORS.map((f) => [f.key, f]));
-
-/** Collect every year from grades table + catalog items + known YEAR_GRADES. */
-export function collectAllYears(catalog, grades) {
-  const set = new Set(BASE_YEAR_ORDER);
-  for (const y of Object.keys(YEAR_GRADES || {})) set.add(String(y));
-  const items = catalog?.items || (Array.isArray(catalog) ? catalog : []);
-  for (const it of items) {
-    if (it?.year != null && String(it.year).trim()) set.add(String(it.year));
-  }
-  if (grades && typeof grades === 'object') {
-    for (const row of Object.values(grades)) {
-      for (const y of Object.keys(row?.years || {})) set.add(String(y));
-      for (const y of Object.keys(row?.yearDetails || {})) set.add(String(y));
-    }
-  }
-  return [...set].filter((y) => isYearKey(y)).sort(compareYearKeys);
-}
 
 /** Rebuild YEAR_FLOORS / FLOOR so the left 總表 + floor sheet list every year. */
 export function rebuildYearFloors(years) {
@@ -243,10 +85,6 @@ function grain(g, w, h, amount = 1) {
   }
 }
 function rrect(g, x, y, w, h, r) { g.beginPath(); g.roundRect(x, y, w, h, r); }
-
-export function bookId(item) {
-  return `${item.class}-${item.student_id}-${item.year}`;
-}
 
 function bookDims(item) {
   const h0 = hash(bookId(item));
@@ -478,14 +316,4 @@ export function placeWallBooks(items, parent) {
 /** @deprecated alias */
 export function placeYearBooks(items, yearColor, parent) {
   return placeWallBooks(items, parent);
-}
-
-export function pdfUrl(item) {
-  return `library/${item.path}`;
-}
-
-export function formatSize(n) {
-  if (n < 1024) return `${n} B`;
-  if (n < 1024 * 1024) return `${(n / 1024).toFixed(0)} KB`;
-  return `${(n / (1024 * 1024)).toFixed(1)} MB`;
 }

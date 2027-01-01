@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
+import { compareYearKeys, yearBoardLabel, yearDisplayName } from './data.js';
 
 export const QS = new URLSearchParams(location.search);
 export const STILL = QS.has('still');
@@ -114,42 +115,6 @@ export const BAY = { d: 0.48, h: 3.9, w: 2.05, base: 0.14, rows: 5 };
 BAY.rowH = (BAY.h - BAY.base - 0.2) / BAY.rows;
 export const rowY = (r) => BAY.base + r * BAY.rowH + (r > 0 ? 0.02 : 0);
 export const SHELF_FRONT = X1 - BAY.d;
-
-/** Catalog year keys are 4 digits, optionally plus S (school mock), e.g. 2026S. */
-export function isYearKey(year) {
-  return /^\d{4}S?$/.test(String(year));
-}
-
-/** Numeric year ascending; 2026S sits immediately after 2026. */
-export function compareYearKeys(a, b) {
-  const key = (y) => {
-    const m = String(y).match(/^(\d{4})(S)?$/);
-    if (!m) return 1e9;
-    return Number(m[1]) + (m[2] ? 0.5 : 0);
-  };
-  return key(a) - key(b);
-}
-
-/** Short spine / ribbon label. Never spell "2026S" vertically. */
-export function yearShortName(year) {
-  return String(year) === '2026S' ? '校本' : String(year);
-}
-
-/** Compact corridor-board label (fits the year column). */
-export function yearBoardLabel(year) {
-  return String(year) === '2026S' ? '2026校本' : String(year);
-}
-
-/** Cover, plates, HUD, tooltips. */
-export function yearDisplayName(year) {
-  return String(year) === '2026S' ? '2026 校本一試' : String(year);
-}
-
-/** Floor-sheet / 總表 title. */
-export function yearFloorTitle(year) {
-  const y = String(year);
-  return y === '2026S' ? '2026 校本一試' : `DSE ${y} 錯題`;
-}
 
 /** Stable bay Z centers along the right wall (matches buildWorld bay loop). */
 export const BAY_ZS = (() => {
