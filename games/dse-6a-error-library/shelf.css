@@ -8,6 +8,8 @@
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 [hidden] { display: none !important; }
 html { background: var(--wall-deep); }
+/* The cat's canvas may reach past the edge. */
+#app { overflow-x: clip; }
 body { margin: 0; color: var(--ink); font: 500 16px/1.55 var(--font); }
 body.reading { overflow: hidden; }
 h1, h2, p, dl, dd, ol { margin: 0; padding: 0; }
@@ -55,7 +57,7 @@ body:has(.gate) { background: radial-gradient(circle at 20% 45%, var(--glow), va
 .drawer:active { transform: translateY(2px) scale(1.02); }
 
 /* ---------- top bar ---------- */
-.library { overflow-x: clip; min-height: 100dvh; background: radial-gradient(ellipse at 50% 180px, var(--glow), var(--wall) 55%, var(--wall-deep)) no-repeat var(--wall-deep); }
+.library { min-height: 100dvh; background: radial-gradient(ellipse at 50% 180px, var(--glow), var(--wall) 55%, var(--wall-deep)) no-repeat var(--wall-deep); }
 .bar { display: flex; align-items: center; gap: 24px; max-width: 1240px; margin: auto; padding: 16px 24px; color: var(--paper); font-weight: 700; }
 .brand { font-weight: 900; font-size: 20px; white-space: nowrap; }
 .tabs { display: flex; gap: 4px; }
