@@ -41,12 +41,17 @@ export const YEAR_GRADES = {
   '2012': '3',
   '2013': '4',
   '2014': '5',
-  '2018': null, // not enough data
+  '2015': '4',
+  '2018': '4',
+  '2019': '4',
+  '2020': '4',
+  '2021': '5',
   '2022': '4',
   '2023': '4',
   '2024': '4',
   '2025': '4',
   '2026': '4',
+  '2026S': '3',
 };
 
 /** One colour per grade, cool to warm, used on books, charts and the corridor alike. */
